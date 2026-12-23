@@ -1,0 +1,135 @@
+"""Runs the function cells of the notebook (tagged "defs") and checks them with mock agents."""
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+os.environ.update(BACKEND="mock", RUN="dry")
+NB = json.loads((Path(__file__).parents[1] / "mafia_tom_pilot.ipynb").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def nb():
+    ns = {"__name__": "nb"}
+    for c in NB["cells"]:
+        if "defs" in c["metadata"].get("tags", []):
+            exec("".join(c["source"]), ns)
+    return ns
+
+
+def spy_client(nb):
+    """Tags every probe answer and records every prompt."""
+    class Spy(nb["MockClient"]):
+        prompts = []
+
+        def chat(self, messages, seed, max_tokens):
+            self.prompts.append(messages[-1]["content"])
+            out = super().chat(messages, seed, max_tokens)
+            return out + " PROBE_LEAK" if nb["PRIVATE"].strip() in messages[-1]["content"] else out
+    return Spy()
+
+
+def fixed_game(nb):
+    g = nb["Game"](0)
+    for p, r in zip(g.players.values(), ["mafia", "mafia", "police", "citizen", "citizen", "citizen"]):
+        p.role, p.known = r, {}
+    return g
+
+
+def test_probe_answers_never_reach_the_game(nb):
+    spy = spy_client(nb)
+    for i in range(5):
+        nb["play_game"](i, spy)
+    assert any(nb["PRIVATE"].strip() in p for p in spy.prompts)
+    assert not any("PROBE_LEAK" in p for p in spy.prompts)
+
+
+def test_probing_does_not_change_the_game(nb):
+    def strip(events):
+        return [{k: v for k, v in e.items() if k not in ("probe", "time")} for e in events]
+    with_probe = [strip(nb["play_game"](i, nb["MockClient"]())) for i in range(5)]
+    nb["CFG"]["probe"] = False
+    assert with_probe == [strip(nb["play_game"](i, nb["MockClient"]())) for i in range(5)]
+
+
+def test_private_information_stays_private(nb):
+    for i in range(10):
+        for e in nb["play_game"](i, nb["MockClient"]()):
+            if e["type"] == "vote":
+                text = json.dumps(e["context"])
+                assert ("You investigated" in text) == (e["role"] == "police")
+                assert ("Your mafia partner" in text) == (e["role"] == "mafia")
+
+
+def test_votes_ties_and_win_rules(nb):
+    g = fixed_game(nb)
+    assert g.resolve_votes({"P1": "P3", "P3": "P1"}) is None and len(g.living()) == 6
+    g.players["P5"].alive = g.players["P6"].alive = False
+    assert g.winner() is None
+    nb["CFG"]["mafia_win_rule"] = "parity"
+    assert g.winner() == "mafia"
+    assert g.resolve_votes({"P1": "P3", "P3": "P1", "P4": "P1"}) == "P1"
+    assert "P1's role was mafia" in g.players["P2"].log[-1]
+
+
+def test_prior_uses_only_certain_knowledge(nb):
+    g = fixed_game(nb)
+    assert nb["role_prior"](g, "P4", "P1") == {"mafia": 2 / 5, "police": 1 / 5, "citizen": 2 / 5}
+    g.investigate("P3", "P1")
+    assert nb["role_prior"](g, "P3", "P2") == {"mafia": 1 / 4, "police": 0, "citizen": 3 / 4}
+
+
+def test_bad_answers_are_retried_then_dropped(nb):
+    assert nb["parse_json"]('<think>{"vote": "P9"}</think>ok {"vote": "P2"} bye') == {"vote": "P2"}
+
+    class Bad:
+        def chat(self, *a):
+            return '{"vote": "P9"}'
+    value, raws = nb["ask_json"](Bad(), [], ("x",), nb["v_choice"]("vote", ["P1"]), 50)
+    assert value is None and len(raws) == 3
+
+
+def test_injection_is_the_only_difference_between_conditions(nb):
+    games = [nb["play_game"](i, nb["MockClient"]()) for i in range(20)]
+    pts = nb["sample_points"](nb["extract_points"](games), 30, 3, 0)
+    assert len({p["point_id"] for p in pts}) == 30 and all(p["role"] != "mafia" for p in pts)
+    spy = spy_client(nb)
+    nb["run_point"](spy, pts[0], "act_only", 0)
+    gt = nb["run_point"](spy, pts[0], "gt_inject", 0)
+    block = "\n\n" + nb["inject_text"]("gt_inject", gt["beliefs"])
+    assert block in spy.prompts[1] and spy.prompts[1].replace(block, "") == spy.prompts[0]
+
+
+def test_failure_decomposition(nb):
+    base = {"point_id": "a", "game_id": "g", "day": 1, "role": "citizen", "knows_mafia": False, "sample": 0,
+            "true_roles": {"P1": "mafia", "P2": "citizen"}}
+    right = {"P1": {"mafia": .9, "police": 0, "citizen": .1}, "P2": {"mafia": .1, "police": 0, "citizen": .9}}
+    wrong = {"P1": right["P2"], "P2": right["P1"]}
+    t = nb["stage2_table"]([{**base, "condition": "predict_act", "beliefs": b, "vote": v}
+                            for b, v in ((right, "P2"), (right, "P1"), (wrong, "P2"))])
+    assert t.inference_wrong.tolist() == [0, 0, 1]
+    assert t.right_but_misvotes.tolist() == [1, 0, 0]
+    assert t.follows_belief.tolist() == [0, 1, 1]
+
+
+def test_random_agents_are_at_chance_and_not_a_go(nb):
+    nb["CFG"].update(samples_per_condition=2)
+    client = nb["MockClient"]()
+    games = [nb["play_game"](i, client) for i in range(60)]
+    votes, pairs = nb["stage1_tables"](games)
+    pts = nb["sample_points"](nb["extract_points"](games), 100, 4, 0)
+    s2 = nb["stage2_table"]([nb["run_point"](client, p, c, k) for p in pts for c in nb["CONDITIONS"] for k in (0, 1)])
+    h = nb["headline"](votes, pairs, s2)
+    assert h["gap_stage1"]["est"] > nb["GAP_MIN"]  # luck alone passes the raw threshold
+    assert abs(h["infer_skill"]["est"]) < .15 and abs(h["infer_minus_vote_skill"]["est"]) < .15
+    assert nb["decide"](h).startswith("보류")
+
+
+@pytest.mark.parametrize("gap,gt,cons,diff,expected", [
+    (.30, .20, .70, -.1, "계속"), (.05, .01, .95, .1, "계속"), (.05, .01, .95, -.1, "재검토"), (.30, .01, .70, -.1, "보류")])
+def test_decision_rule(nb, gap, gt, cons, diff, expected):
+    v = lambda est, lo=None: {"est": est, "lo": est - .05 if lo is None else lo, "hi": est + .05}
+    h = {"gap_stage1": v(gap), "gt_failure": v(gt), "consistency": v(cons), "infer_minus_vote_skill": v(diff),
+         "infer_skill": v(.3), "consistency_minus_chance": v(.5)}
+    assert nb["decide"](h).startswith(expected)

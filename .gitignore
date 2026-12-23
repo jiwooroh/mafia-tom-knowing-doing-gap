@@ -1,20 +1,12 @@
 __pycache__/
-*.egg-info/
 .pytest_cache/
-.venv/
 .ipynb_checkpoints/
 .DS_Store
 .env
 
-# run outputs (large; keep on Drive)
+# run outputs
 runs/
 
-# Obsidian folder notes (created automatically, one per folder)
+# Obsidian folder notes (created automatically)
 Mafia ToM Knowing-Doing Gap.md
-configs/configs.md
-docs/docs.md
-notebooks/notebooks.md
-src/src.md
-src/mafia_tom/mafia_tom.md
 tests/tests.md
-runs/runs.md
