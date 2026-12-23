@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# run outputs (large; keep on Drive)
+runs/
+
+# Obsidian folder note
+Mafia ToM Knowing-Doing Gap.md
