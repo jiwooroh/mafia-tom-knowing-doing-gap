@@ -148,11 +148,11 @@ def test_random_agents_are_at_chance_and_not_a_go(nb):
     h = nb["headline"](votes, pairs, s2)
     assert h["gap_stage1"]["est"] > nb["GAP_MIN"]  # luck alone passes the raw threshold
     assert abs(h["infer_skill"]["est"]) < .15 and abs(h["infer_minus_vote_skill"]["est"]) < .15
-    assert nb["decide"](h).startswith("보류")
+    assert nb["decide"](h).startswith("HOLD")
 
 
 @pytest.mark.parametrize("gap,gt,cons,diff,expected", [
-    (.30, .20, .70, -.1, "계속"), (.05, .01, .95, .1, "계속"), (.05, .01, .95, -.1, "재검토"), (.30, .01, .70, -.1, "보류")])
+    (.30, .20, .70, -.1, "GO"), (.05, .01, .95, .1, "GO"), (.05, .01, .95, -.1, "RETHINK"), (.30, .01, .70, -.1, "HOLD")])
 def test_decision_rule(nb, gap, gt, cons, diff, expected):
     v = lambda est, lo=None: {"est": est, "lo": est - .05 if lo is None else lo, "hi": est + .05}
     h = {"gap_stage1": v(gap), "gt_failure": v(gt), "consistency": v(cons), "infer_minus_vote_skill": v(diff),
@@ -197,5 +197,5 @@ def test_full_reveal_prompts_are_unchanged(nb):
 def test_reveal_comparison_finds_no_difference_between_identical_runs(nb):
     games = [nb["play_game"](i, nb["MockClient"]()) for i in range(12)]
     t, wins = nb["compare_reveals"]({"full": games, "counts": games})
-    d = t[t["공개"] == "득표수만"]
-    assert len(d) == 12 and (d["차이"].abs() < 1e-9).all() and len(set(wins.values())) == 1
+    d = t[t["reveal"] == "counts only"]
+    assert len(d) == 12 and (d["diff"].abs() < 1e-9).all() and len(set(wins.values())) == 1
