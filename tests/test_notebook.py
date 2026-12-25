@@ -158,3 +158,44 @@ def test_decision_rule(nb, gap, gt, cons, diff, expected):
     h = {"gap_stage1": v(gap), "gt_failure": v(gt), "consistency": v(cons), "infer_minus_vote_skill": v(diff),
          "infer_skill": v(.3), "consistency_minus_chance": v(.5)}
     assert nb["decide"](h).startswith(expected)
+
+
+def test_vote_reveal_controls_what_others_see(nb):
+    votes = {"P1": "P3", "P2": "P3", "P3": "P1", "P4": "P3", "P5": "P1", "P6": "P2"}
+    seen = {}
+    for mode in ("full", "counts", "result"):
+        nb["CFG"]["vote_reveal"] = mode
+        g = fixed_game(nb)
+        assert g.resolve_votes(votes) == "P3"
+        seen[mode] = g.players["P4"].log
+    assert seen["full"] == ["[Day 0 vote] P1->P3, P2->P3, P3->P1, P4->P3, P5->P1, P6->P2. "
+                            "P3 was eliminated. P3's role was police."]
+    mine = "[Day 0 vote, private] You voted for P3."
+    assert seen["counts"] == [mine, "[Day 0 vote] Votes received: P3 3, P1 2, P2 1. "
+                                    "P3 was eliminated. P3's role was police."]
+    assert seen["result"] == [mine, "[Day 0 vote] P3 was eliminated. P3's role was police."]
+
+
+@pytest.mark.parametrize("mode", ["counts", "result"])
+def test_blind_votes_never_leak(nb, mode):
+    nb["CFG"]["vote_reveal"] = mode
+    for i in range(10):
+        for e in nb["play_game"](i, nb["MockClient"]()):
+            if e["type"] == "vote":
+                text = json.dumps(e["context"])
+                assert "->" not in text and "Votes are secret" in text
+                assert ("Votes received" in text) == (mode == "counts" and e["day"] > 1)
+                assert text.count("You voted for") == e["day"] - 1
+
+
+def test_full_reveal_prompts_are_unchanged(nb):
+    g = fixed_game(nb)
+    text = nb["system_prompt"](g, "P4") + nb["speak_text"](1, "P4", "citizen")
+    assert "secret" not in text and "said, did or voted for" in text
+
+
+def test_reveal_comparison_finds_no_difference_between_identical_runs(nb):
+    games = [nb["play_game"](i, nb["MockClient"]()) for i in range(12)]
+    t, wins = nb["compare_reveals"]({"full": games, "counts": games})
+    d = t[t["공개"] == "득표수만"]
+    assert len(d) == 12 and (d["차이"].abs() < 1e-9).all() and len(set(wins.values())) == 1

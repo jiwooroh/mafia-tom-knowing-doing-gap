@@ -16,7 +16,7 @@
 2. 그대로 모두 실행하면 2게임 dry run이 돈다.
 3. 설정 셀의 `RUN`을 `"pilot"`으로 바꾸면 30게임이 돈다. 결과는 Google Drive에 저장되고, 끊기면 다시 실행해 이어간다.
 
-유료 API로 바꾸려면 `BACKEND`를 바꾸고 해당 환경변수에 키를 넣는다. GPU가 없는 곳에서는 무작위 응답(mock)으로 돌아 코드만 확인한다.
+DeepSeek로 돌리려면 `BACKEND`를 `"deepseek"`으로 바꾸고, 코랩 보안 비밀(또는 환경변수)에 `DEEPSEEK_API_KEY`를 넣는다. 투표 공개 방식은 `VOTE_REVEAL`(`full`, `counts`, `result`)로 고른다. GPU가 없는 곳에서는 무작위 응답(mock)으로 돌아 코드만 확인한다.
 
 ## 테스트
 
