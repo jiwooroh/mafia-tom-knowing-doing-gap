@@ -101,6 +101,31 @@ def test_injection_is_the_only_difference_between_conditions(nb):
     assert block in spy.prompts[1] and spy.prompts[1].replace(block, "") == spy.prompts[0]
 
 
+def test_right_and_wrong_answers_differ_only_in_the_name(nb):
+    games = [nb["play_game"](i, nb["MockClient"]()) for i in range(20)]
+    for p in nb["sample_points"](nb["extract_points"](games), 40, 4, 0):
+        spy = spy_client(nb)
+        spy.prompts = []
+        rows = {c: nb["run_point"](spy, p, c, 0) for c in nb["ANSWERS"]}
+        right, wrong, no_log = (rows[c]["answer"] for c in nb["ANSWERS"])
+        assert p["true_roles"][right] == "mafia" and wrong == no_log and p["true_roles"][wrong] != "mafia"
+        said = [f"this answer: {x} is mafia." for x in (right, wrong, wrong)]
+        assert all(x in q for x, q in zip(said, spy.prompts))
+        assert spy.prompts[0].replace(said[0], said[1]) == spy.prompts[1]
+        assert "[Day" in spy.prompts[1] and "[Day" not in spy.prompts[2]
+
+
+def test_adding_conditions_keeps_finished_rows(nb, tmp_path):
+    pts = nb["extract_points"]([nb["play_game"](i, nb["MockClient"]()) for i in range(3)])[:5]
+    path, full = tmp_path / "s.jsonl", nb["CONDITIONS"]
+    nb["CONDITIONS"] = full[:3]
+    old = nb["run_stage2"](nb["MockClient"](), pts, path)
+    nb["CONDITIONS"] = full
+    rows = nb["run_stage2"](nb["MockClient"](), pts, path)
+    assert rows[:len(old)] == old and len(rows) == 2 * len(old) == 5 * 6 * 5
+    assert len({(r["point_id"], r["condition"], r["sample"]) for r in rows}) == len(rows)
+
+
 def test_failure_decomposition(nb):
     base = {"point_id": "a", "game_id": "g", "day": 1, "role": "citizen", "knows_mafia": False, "sample": 0,
             "true_roles": {"P1": "mafia", "P2": "citizen"}}
