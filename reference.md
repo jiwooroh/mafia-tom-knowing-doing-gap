@@ -20,6 +20,10 @@ tags:
 | no.6 Avalon-ToM-Bench | preprint | 추론 대 행동의 반례 |
 | no.7 WOLF | NeurIPS 2025 **workshop** | 발화 단위 의심 측정 |
 | no.8 Werewolf Arena | preprint | 게임에 영향 없는 중간 투표 |
+| no.9 Easier to Mislead | Findings of EACL 2027 | 옳은 답과 틀린 답의 비대칭 |
+| no.10 Accuser or Accusation | EMNLP 2026 | 지목 발언이 믿음에 주는 영향 |
+| no.11 Resistance-Receptivity | preprint | 틀린 답 거부와 옳은 답 수용의 맞교환 |
+| no.12 Sycophancy | arXiv | 틀린 답 제안의 영향 |
 
 ---
 
@@ -62,10 +66,10 @@ Gandhi, Fränken, Gerstenberg, Goodman. NeurIPS 2023 Datasets and Benchmarks Tra
 **MafiaScope: Inspecting Multi-Agent Reasoning in Social Deduction Games**
 Karpov, Grigorenko, Ayuyev. preprint. [arXiv:2607.10645](https://arxiv.org/abs/2607.10645) (v3, 2026-10-30), [코드](https://github.com/karpovilia/mafiascope). 부록을 뺀 본문을 읽음.
 
+- **인용할 때 주의**: "용의자-투표 86% 일치"는 204표 중 176표(86.3%)이고 **비마피아만** 센 값이다. 7인 게임, 러시아어, DeepSeek 30게임이라 우리 수치와 바로 비교할 수 없다. 같은 상태에서 반복한 probe는 답 쌍의 46.7%가 불일치했다(주로 소개와 밤 단계).
 - **한 줄 요약**: 마피아 게임에서 발언마다 에이전트의 context 복사본에 질문해, 게임을 건드리지 않고 믿음의 변화를 기록하는 도구.
 - **가져오는 것**: context 복사 probe와, 상대의 자기보고를 정답으로 쓰는 2차 믿음 채점.
 - **다른 것**: 상대의 **실제 투표**를 예측한 정확도는 보고하지 않는다. 다시 실행하는 실험은 발언을 바꾸는 것이고 정답 역할을 주입하지는 않는다.
-- **인용할 때 주의**: "용의자-투표 86% 일치"는 204표 중 176표(86.3%)이고 **비마피아만** 센 값이다. 7인 게임, 러시아어, DeepSeek 30게임이라 우리 수치와 바로 비교할 수 없다. 같은 상태에서 반복한 probe는 답 쌍의 46.7%가 불일치했다(주로 소개와 밤 단계).
 
 ### no.5 Auditing Belief-Conditioned Agents
 
@@ -106,6 +110,49 @@ Bailis, Friedhoff, Chen. preprint (게재 기록을 찾지 못함). [arXiv:2407.
 
 ---
 
+## 틀린 답에 흔들리는가
+
+2026-12-25에 추가했다. arXiv 페이지에서 확인했고, 게재처는 arXiv에 적힌 저자 표기를 따랐다.
+
+### no.9 Easier to Mislead
+
+**Easier to Mislead Than to Correct: Harmful and Beneficial Revision in LLM Conformity**
+Qu, Fu, Hu. Findings of EACL 2027 채택. [arXiv:2606.01637](https://arxiv.org/abs/2606.01637) (v3, 2026-12-14). 초록과 결과 표를 읽음.
+
+- **한 줄 요약**: 모델이 먼저 답한 뒤 가상의 동료 답을 보여주고 다시 답하게 해, 맞힌 답을 망치는 비율과 틀린 답을 고치는 비율을 나눠 쟀다.
+- **가져오는 것**: 옳은 답과 틀린 답을 같은 방식으로 주고 효과를 따로 재는 구조.
+- **다른 것**: 정답이 정해진 QA이고 동료 6명의 답을 보여준다. 우리는 게임 기록이라는 증거가 있을 때와 없을 때를 비교한다.
+- **참고할 결과**: 4개 모델 합산, 권위 표시가 없을 때 모두 틀린 동료는 맞힌 답의 62.9%를 바꾸고, 모두 옳은 동료는 틀린 답의 51.5%를 고쳤다.
+
+### no.10 Accuser or Accusation
+
+**Do LLMs Trust the Accuser or the Accusation? Measuring Belief Shifts in Werewolf**
+Yang, Wu, Guei, Chen, Wu. EMNLP 2026 본학회 채택. [arXiv:2609.12446](https://arxiv.org/abs/2609.12446) (2026-09-11). 초록과 모델 목록을 읽음.
+
+- **한 줄 요약**: 늑대인간 게임에서 의심·지목 발언 전후로 관찰자의 믿음이 얼마나 바뀌는지를 40개 모델 설정, 1,224개 발언으로 쟀다.
+- **가져오는 것**: 지목 발언 자체가 믿음을 움직인다는 관점. 우리의 "최다 언급자" 분석과 이어진다.
+- **다른 것**: 믿음의 변화를 재고, 우리는 투표가 바뀌는지를 본다. Qwen3-8B도 있지만 추론 모드를 켠 설정이다.
+
+### no.11 Resistance-Receptivity
+
+**Conformity Mitigations in Large Language Models Lie on a Single Resistance-Receptivity Frontier**
+Hussain, Nielbo. preprint. [arXiv:2608.11247](https://arxiv.org/abs/2608.11247) (2026-08-03). 초록만 읽음.
+
+- **한 줄 요약**: 틀린 동료 답을 거부하는 힘(Resistance)과 옳은 동료 답을 받아들이는 힘(Receptivity)을 함께 재면, 완화 방법들은 하나를 얻고 하나를 잃는다.
+- **가져오는 것**: 틀린 답을 거르는 비율만 보면 안 되고, 옳은 답을 받아들이는지도 함께 봐야 한다는 점.
+- **참고할 결과**: 만장일치로 틀린 답이 맞힌 답을 뒤집은 비율은 MMLU 22.8%, GPQA 54.8%, SimpleQA 71.0%다.
+
+### no.12 Sycophancy
+
+**Towards Understanding Sycophancy in Language Models**
+Sharma, Tong, Korbak, Duvenaud, Askell, Bowman 외. [arXiv:2310.13548](https://arxiv.org/abs/2310.13548) (v4, 2025-05-10). 초록과 답 제안 실험의 결과 부분을 읽음.
+
+- **한 줄 요약**: 사람의 피드백으로 학습한 어시스턴트가 사용자의 의견에 맞춰 답을 바꾸는 경향을 보였다.
+- **가져오는 것**: 틀린 답을 제안하고 정확도 변화를 재는 방식.
+- **참고할 결과**: 사용자가 틀린 답을 제안하면 정확도가 최대 27% 떨어졌다(LLaMA 2).
+
+---
+
 ## 원래 목록에서 바로잡은 점
 
 - **Bridging**: ICLR 2026 본학회가 아니라 **workshop** 논문이다.
@@ -116,6 +163,8 @@ Bailis, Friedhoff, Chen. preprint (게재 기록을 찾지 못함). [arXiv:2407.
 
 ## 이 연구의 차별점
 
-③ 상대의 실제 투표 예측 + 2단계 정답 주입 + 역할별 정보 불균형 비교.
+③ 상대의 실제 투표 예측 + 2단계 정답 주입 + 역할별 정보 불균형 비교 + 게임 기록의 유무로 틀린 답을 거르는 근거를 가려내기.
+
+틀린 답에 흔들리는지 자체는 이미 많이 연구됐다(no.9~12). 마지막 항목과 똑같은 연구가 없는지는 더 찾아봐야 한다.
 
 목록에는 없지만 겹치는 논문이 하나 더 있다: **Why Do LLMs Struggle in Strategic Play? Broken Links Between Observations, Beliefs, and Actions** (Sobotka, Karabag, Topcu, preprint, [arXiv:2605.00226](https://arxiv.org/abs/2605.00226), 초록만 읽음). 불완전 정보 게임에서 믿음과 행동의 간극을 내부 표상으로 분석한다. 차별점을 확정하기 전에 정독하는 게 좋다.
