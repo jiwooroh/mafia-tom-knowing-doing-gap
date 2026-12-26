@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-NB = json.loads((Path(__file__).parents[1] / "mafia_tom_treatments.ipynb").read_text(encoding="utf-8"))
-PILOT = json.loads((Path(__file__).parents[1] / "mafia_tom_pilot.ipynb").read_text(encoding="utf-8"))
+NB = json.loads((Path(__file__).parents[1] / "notebooks" / "mafia_tom_treatments.ipynb").read_text(encoding="utf-8"))
+PILOT = json.loads((Path(__file__).parents[1] / "notebooks" / "mafia_tom_pilot.ipynb").read_text(encoding="utf-8"))
 
 
 def load(notebook):

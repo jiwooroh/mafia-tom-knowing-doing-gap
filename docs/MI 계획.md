@@ -25,7 +25,7 @@ knowing-doing gap이 **모델 안의 어디서 생기는지** 찾고, 고칠 수
 
 ## 0단계. 생각 과정 보기
 
-`mafia_tom_thoughts.ipynb`. 저장된 투표 시점에서 Qwen3의 추론 모드를 켜고 다시 투표하게 한 뒤, 생각을 모두 저장한다.
+`notebooks/mafia_tom_thoughts.ipynb`. 저장된 투표 시점에서 Qwen3의 추론 모드를 켜고 다시 투표하게 한 뒤, 생각을 모두 저장한다.
 
 | 조건 | 바꾸는 것 | 실패가 줄면 |
 |---|---|---|
