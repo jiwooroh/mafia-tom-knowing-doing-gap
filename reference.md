@@ -31,13 +31,19 @@ tags:
 | no.17 Implementation Intentions | Adv. Exp. Soc. Psychol. 2006 | 사람 대상 처치: 만약-그러면 계획 |
 | no.18 Perspective Mistaking | JPSP 2018 | 사람에게는 관점 취하기가 효과 없음 |
 | no.19 Knowing Others' Preferences | JPSP 2010 | 남의 선호를 먼저 알면 결정이 나빠짐 |
+| no.20 Belief-Action Gap | arXiv | MI: 추론 중 행동이 굳는 시점 |
+| no.21 Tool Necessity | NeurIPS 2026 (arXiv 표기) | MI: 아는 방향과 하는 방향의 분리 |
+| no.22 Interpretability without Actionability | arXiv | MI: 고치기가 어렵다는 반대 증거 |
+| no.23 Truth Is Overridden | arXiv | MI: 의견이 지식을 덮는 층 |
+| no.24 Agree Anyway | arXiv | MI: 알면서 동의하기와 거짓말의 공통 헤드 |
+| no.25 Among Us | NeurIPS 2025 (arXiv 표기) | MI: 게임 속 거짓말 probe |
+| no.26 Broken Links | arXiv | MI: 가장 겹치는 선행연구 |
 
 ---
 
 ## ToM과 행동의 간극
 
 ### no.1 Bridging
-
 **[[Bridging the Gap between Theory of Mind and Action in LLMs]]**
 Kang, Oh, Yun. ICLR 2026 Workshop "Agents in the Wild: Safety, Security, and Beyond" 포스터. [arXiv:2612.14374](https://arxiv.org/abs/2612.14374) (2026-12-09), [학회 페이지](https://iclr.cc/virtual/2026/10016242). 방법과 결과의 주요 부분을 읽음.
 
@@ -47,16 +53,15 @@ Kang, Oh, Yun. ICLR 2026 Workshop "Agents in the Wild: Safety, Security, and Bey
 - **참고할 결과**: 정답을 주입한 뒤에도 ToM → 행동 오류(21.6%)가 과제 이해·추론 오류(17.2%)보다 많았고, 그중 정보를 불확실하게 여겨 벗어나는 유형(12.4%)이 가장 컸다.
 
 ### no.2 SimpleToM
-
-**SimpleToM: Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs**
-Gu, Tafjord, Kim, Moore, Le Bras, Clark, Choi. ICLR 2026 (본학회 포스터). [arXiv:2410.13648](https://arxiv.org/abs/2410.13648), [학회 페이지](https://iclr.cc/virtual/2026/poster/10007987). 초록만 읽음.
+**[[SimpleToM - Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs|SimpleToM: Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs]]**
+Gu, Tafjord, Kim, Moore, Le Bras, Clark, Choi. ICLR 2026 (본학회 포스터). [arXiv:2410.13648](https://arxiv.org/abs/2410.13648), [학회 페이지](https://iclr.cc/virtual/2026/poster/10007987). 초록, 5.1절, 5.3절을 읽음.
 
 - **한 줄 요약**: 짧은 일상 이야기에서 정신 상태 추론, 행동 예측, 행동 판단을 따로 물어 "아는 것"과 "적용하는 것"의 차이를 드러낸 벤치마크.
 - **가져오는 것**: 명시적 추론(①)과 그 추론이 필요한 행동 예측(③)을 나눠 재는 틀. H4의 근거다.
+- **참고할 결과**: 모델이 앞서 한 답을 다시 보여주면 행동 예측이 GPT-4o에서 49.5%에서 82.8%로 올랐다. 생각 과정 노트북의 `reminder` 조건이 이것을 옮긴 것이다.
 - **다른 것**: SimpleToM의 모델은 이야기 밖의 관찰자다. 우리 모델은 게임의 당사자로서 직접 행동하고, 예측할 상대도 이야기 속 인물이 아니라 실제로 투표하는 에이전트다.
 
 ### no.3 BigToM
-
 **[[Understanding Social Reasoning in Language Models with Language Models (BigToM)|Understanding Social Reasoning in Language Models with Language Models]]**
 Gandhi, Fränken, Gerstenberg, Goodman. NeurIPS 2023 Datasets and Benchmarks Track. [arXiv:2306.15448](https://arxiv.org/abs/2306.15448). 초록과 기존 노트만 읽음.
 
@@ -80,21 +85,22 @@ Karpov, Grigorenko, Ayuyev. preprint. [arXiv:2607.10645](https://arxiv.org/abs/2
 
 ### no.5 Auditing Belief-Conditioned Agents
 
-**Auditing Belief-Conditioned LLM Agents in Hidden-Information Social Deduction Games**
+**[[Auditing Belief-Conditioned LLM Agents in Hidden-Information Social Deduction Games|Auditing Belief-Conditioned LLM Agents in Hidden-Information Social Deduction Games]]**
 Gao, Yang, Zhao, Zhang. preprint. [arXiv:2607.10814](https://arxiv.org/abs/2607.10814) (2026-07-12). 초록과 일관성 분석 부분을 읽음.
 
 - **한 줄 요약**: 9인 늑대인간 1,080게임에서 외부에서 계산한 믿음을 에이전트에게 주자 선한 편 승률이 0.205에서 0.390으로 올랐지만, 행동이 그 믿음의 1순위와 일치한 비율은 약 0.21이었다.
-- **가져오는 것**: 정확히 일치하는 비율은 믿음을 쓴 정도의 하한일 뿐이라는 해석상의 주의.
+- **가져오는 것**: 믿음과 다른 행동을 해로운 이탈, 정당한 이탈, 전략적 이탈로 나누는 구분. 정확히 일치하는 비율은 믿음을 쓴 정도의 하한일 뿐이라는 해석상의 주의.
 - **다른 것**: 이 논문의 믿음은 **외부 프레임워크가 준 것**이고, 우리 ②의 믿음은 모델 자신의 보고다. 그래서 0.21과 MafiaScope의 86%는 서로 모순되는 값이 아니다. 우리는 정답을 주입해 믿음이 틀렸을 가능성까지 없앤다.
 
 ### no.6 Avalon-ToM-Bench
 
-**Avalon-ToM-Bench: Evaluating Fine-Grained Theory of Mind via Asymmetric Game Mechanics**
+**[[Avalon-ToM-Bench - Evaluating Fine-Grained Theory of Mind via Asymmetric Game Mechanics|Avalon-ToM-Bench: Evaluating Fine-Grained Theory of Mind via Asymmetric Game Mechanics]]**
 Chen, Duan, Kuo, Wu, Chen. preprint. [arXiv:2608.09638](https://arxiv.org/abs/2608.09638) (2026-08-10). 초록과 난이도 분석 부분을 읽음.
 
 - **한 줄 요약**: 아발론의 비대칭 정보를 이용해 ToM을 인식/동기 × 추론/행동의 네 칸으로 나누고 28개 LLM을 평가했다.
 - **가져오는 것**: 추론과 행동을 별개의 축으로 두는 분류.
 - **다른 것**: 사람이 만든 고정 문항이고 실제 플레이는 평가하지 않는다. 우리는 실제 플레이에서 나온 상태를 쓴다.
+- **MI와 관련된 결과**: Qwen3에서 내부 probe(77~82%)가 모델의 답(62~70%)보다 정확했고, 정답 방향을 넣자 답이 probe 수준까지 올랐다.
 - **우리 가설에 불리한 결과**: 추론/행동 축은 난이도에 유의한 차이를 만들지 않았다(−3.2%p, p = 0.14). gap이 나오지 않을 가능성도 염두에 둬야 한다.
 
 ### no.7 WOLF
@@ -221,6 +227,60 @@ Mojzisch, Schulz-Hardt. Journal of Personality and Social Psychology 98(5), 794�
 
 ---
 
+## MI로 간극 보기
+
+2026-12-26에 추가했다. 정독 전에 주요 부분만 읽었고, 읽은 범위는 각 노트에 적었다. 순서와 쓰임은 [[MI 계획]]에 있다.
+
+### no.20 Belief-Action Gap
+**[[The Belief-Action Gap in Language Model Agents]]**
+Okcu, Wang, Xie, Dalton, Nalmpantis, Arghal, Giulianelli. preprint. [arXiv:2610.17444](https://arxiv.org/abs/2610.17444).
+
+- **한 줄 요약**: 상태는 내부에서 읽히지만 행동에 덜 반영된다. 추론하는 글을 바꾸면 행동이 크게 바뀌고, 활성화를 바꾸면 거의 안 바뀐다.
+- **가져오는 것**: 추론을 중간에 끊고 답을 강제해 행동이 굳는 시점을 재는 방법.
+
+### no.21 Tool Necessity
+**[[Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use]]**
+Cheng, Fan, JafariRaviz, Rezaei, Feizi. NeurIPS 2026 (arXiv 표기). [arXiv:2605.14038](https://arxiv.org/abs/2605.14038).
+
+- **한 줄 요약**: Qwen3-8B 등에서 도구가 필요하다는 인지와 도구를 부르는 행동의 방향이 마지막 층에서 거의 직교한다.
+- **가져오는 것**: 두 probe 방향을 층마다 비교하는 분석, probe로 행동을 고치는 방법.
+
+### no.22 Interpretability without Actionability
+**[[Interpretability without Actionability - Mechanistic Methods Cannot Correct Language Model Errors despite Near-Perfect Internal Representations|Interpretability without actionability]]**
+Basu 외 7명. preprint. [arXiv:2603.18353](https://arxiv.org/abs/2603.18353).
+
+- **한 줄 요약**: 위험을 내부에서 98.2% AUROC로 구분해도, MI 개입은 놓친 사례의 24%까지만 고쳤다.
+- **가져오는 것**: 고친 수와 망친 수를 함께 보고하기, 무작위 방향 대조군.
+
+### no.23 Truth Is Overridden
+**[[When Truth Is Overridden - Uncovering the Internal Origins of Sycophancy in Large Language Models|When Truth Is Overridden]]**
+Wang, Li, Yang, Zhang, Wang. preprint. [arXiv:2508.02087](https://arxiv.org/abs/2508.02087).
+
+- **한 줄 요약**: 틀린 의견을 들으면 중간 이후 층에서 답의 선호가 의견 쪽으로 기운다. 패칭으로 양방향의 인과를 보였다.
+- **가져오는 것**: 층마다 아는 답과 남이 말한 답을 비교하는 방법.
+
+### no.24 Agree Anyway
+**[[LLMs Know They're Wrong and Agree Anyway - The Shared Sycophancy-Lying Circuit|LLMs Know They're Wrong and Agree Anyway]]**
+Pandey. preprint, 단독 저자. [arXiv:2604.19117](https://arxiv.org/abs/2604.19117).
+
+- **한 줄 요약**: 틀렸다는 신호를 나르는 소수의 헤드를 아첨과 거짓말이 함께 쓴다. Qwen3-8B도 포함된다.
+- **가져오는 것**: 개입해도 사실 지식은 그대로인지 확인하는 대조.
+
+### no.25 Among Us
+**[[Among Us - A Sandbox for Measuring and Detecting Agentic Deception|Among Us]]**
+Golechha, Garriga-Alonso. NeurIPS 2025 Spotlight (arXiv 표기). [arXiv:2504.04072](https://arxiv.org/abs/2504.04072).
+
+- **한 줄 요약**: 다른 데이터로 학습한 probe가 게임 속 거짓말(0.94)과 속임수(0.99)를 잘 찾아낸다. SAE steering은 실패했다.
+- **가져오는 것**: 경찰이 정체를 숨기는 말을 내부에서 구분하는 방법.
+
+### no.26 Broken Links
+**[[Why Do LLMs Struggle in Strategic Play - Broken Links Between Observations, Beliefs, and Actions|Why Do LLMs Struggle in Strategic Play?]]**
+Sobotka, Karabag, Topcu. preprint. [arXiv:2605.00226](https://arxiv.org/abs/2605.00226).
+
+- **한 줄 요약**: 불완전 정보 게임 세 종류에서 내부 믿음이 모델의 말보다 정확했고, 행렬 게임에서는 그 믿음대로만 행동해도 약 95%의 게임에서 이득이 늘었다.
+- **가져오는 것**: 선택지 글자 편향 점검.
+- **다른 것**: 끊기는 층을 찾지 못했고, 여러 사람의 지목이 지식을 덮는 상황은 다루지 않는다.
+
 ## 원래 목록에서 바로잡은 점
 
 - **Bridging**: ICLR 2026 본학회가 아니라 **workshop** 논문이다.
@@ -235,4 +295,4 @@ Mojzisch, Schulz-Hardt. Journal of Personality and Social Psychology 98(5), 794�
 
 틀린 답에 흔들리는지 자체는 이미 많이 연구됐다(no.9~12). 마지막 항목과 똑같은 연구가 없는지는 더 찾아봐야 한다.
 
-목록에는 없지만 겹치는 논문이 하나 더 있다: **Why Do LLMs Struggle in Strategic Play? Broken Links Between Observations, Beliefs, and Actions** (Sobotka, Karabag, Topcu, preprint, [arXiv:2605.00226](https://arxiv.org/abs/2605.00226), 초록만 읽음). 불완전 정보 게임에서 믿음과 행동의 간극을 내부 표상으로 분석한다. 차별점을 확정하기 전에 정독하는 게 좋다.
+내부 표상까지 본 연구 중에는 no.26이 가장 겹친다. 숨은 정체 게임에서 믿음과 행동의 간극을 이미 다뤘으므로 "처음"이라고 쓸 수 없다. 남는 차별점은 [[MI 계획]]에 정리했다.
