@@ -18,7 +18,7 @@
 
 | 순서 | 파일 | 내용 | 상태 |
 |---|---|---|---|
-| 1 | [mafia_tom_pilot.ipynb](notebooks/mafia_tom_pilot.ipynb) | 게임, probe, 2단계 재실행, 분석까지 전체 코드 | 전체 공개·득표수만 완료, 결과만 진행 중 |
+| 1 | [mafia_tom_pilot.ipynb](notebooks/mafia_tom_pilot.ipynb) | 게임, probe, 2단계 재실행, 분석까지 전체 코드 | 세 공개 방식 모두 완료 |
 | 2 | [mafia_tom_treatments.ipynb](notebooks/mafia_tom_treatments.ipynb) | 저장된 투표 시점에 처치를 붙여 다시 투표 | 실행 전 |
 | 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 실행 전 |
 
