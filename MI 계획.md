@@ -103,14 +103,18 @@ knowing-doing gap이 **모델 안의 어디서 생기는지** 찾고, 고칠 수
 
 ## 읽는 순서
 
-1. [[Why Do LLMs Struggle in Strategic Play - Broken Links Between Observations, Beliefs, and Actions|no.26 Broken Links]]: 가장 겹치는 연구. 차별점을 정하기 전에 꼭 정독
-2. [[Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use|no.21 Tool Necessity]]: 2단계 분석의 틀
-3. [[Interpretability without Actionability - Mechanistic Methods Cannot Correct Language Model Errors despite Near-Perfect Internal Representations|no.22 Interpretability without Actionability]]: MI로 고치기가 어렵다는 반대 증거
-4. [[When Truth Is Overridden - Uncovering the Internal Origins of Sycophancy in Large Language Models|no.23 Truth Is Overridden]]: 의견이 지식을 덮는 층을 찾는 방법
-5. [[The Belief-Action Gap in Language Model Agents|no.20 Belief-Action Gap]]: 추론 중 행동이 굳는 시점
-6. [[LLMs Know They're Wrong and Agree Anyway - The Shared Sycophancy-Lying Circuit|no.24 Agree Anyway]]: 알면서 동의하기와 거짓말
-7. [[Auditing Belief-Conditioned LLM Agents in Hidden-Information Social Deduction Games|no.5 Auditing]]: 실수와 전략의 구분
-8. [[Avalon-ToM-Bench - Evaluating Fine-Grained Theory of Mind via Asymmetric Game Mechanics|no.6 Avalon-ToM-Bench]]: 5.1절만 먼저
-9. [[Among Us - A Sandbox for Measuring and Detecting Agentic Deception|no.25 Among Us]]: 거짓말 probe
+★5 꼭 정독, ★4 관련된 절 정독, ★3 훑어보기.
 
-출발점인 [[Bridging the Gap between Theory of Mind and Action in LLMs|Bridging]]과 [[SimpleToM - Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs|SimpleToM]]은 PDF를 노트에 연결해 두었다.
+| 순서 | 논문 | 중요도 | 읽는 이유 |
+|---|---|---|---|
+| 출발점 | [[SimpleToM - Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs\|no.2 SimpleToM]] | ★★★★★ | 추론은 맞히고 적용은 틀리는 gap |
+| 출발점 | [[Bridging the Gap between Theory of Mind and Action in LLMs\|no.1 Bridging]] | ★★★★★ | 정답을 줘도 남는 gap |
+| 1 | [[Why Do LLMs Struggle in Strategic Play - Broken Links Between Observations, Beliefs, and Actions\|no.26 Broken Links]] | ★★★★★ | 가장 겹치는 연구. 차별점을 정하기 전에 꼭 정독 |
+| 2 | [[Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use\|no.21 Tool Necessity]] | ★★★★★ | 2단계 분석의 틀 |
+| 3 | [[Interpretability without Actionability - Mechanistic Methods Cannot Correct Language Model Errors despite Near-Perfect Internal Representations\|no.22 Interpretability without Actionability]] | ★★★★★ | MI로 고치기가 어렵다는 반대 증거 |
+| 4 | [[When Truth Is Overridden - Uncovering the Internal Origins of Sycophancy in Large Language Models\|no.23 Truth Is Overridden]] | ★★★★★ | 의견이 지식을 덮는 층을 찾는 방법 |
+| 5 | [[The Belief-Action Gap in Language Model Agents\|no.20 Belief-Action Gap]] | ★★★★ | 추론 중 행동이 굳는 시점 |
+| 6 | [[LLMs Know They're Wrong and Agree Anyway - The Shared Sycophancy-Lying Circuit\|no.24 Agree Anyway]] | ★★★★ | 알면서 동의하기와 거짓말 |
+| 7 | [[Auditing Belief-Conditioned LLM Agents in Hidden-Information Social Deduction Games\|no.5 Auditing]] | ★★★★ | 실수와 전략의 구분 |
+| 8 | [[Avalon-ToM-Bench - Evaluating Fine-Grained Theory of Mind via Asymmetric Game Mechanics\|no.6 Avalon-ToM-Bench]] | ★★★★ | 5.1절만 먼저 |
+| 9 | [[Among Us - A Sandbox for Measuring and Detecting Agentic Deception\|no.25 Among Us]] | ★★★ | 거짓말 probe |

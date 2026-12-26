@@ -10,34 +10,36 @@ tags:
 
 ## 한눈에 보기
 
-| 논문 | 게재처 | 이 연구에서의 역할 |
-|---|---|---|
-| no.1 Bridging | ICLR 2026 **workshop** | 정답 주입, gap의 정의 |
-| no.2 SimpleToM | ICLR 2026 | 추론과 적용의 분리 |
-| no.3 BigToM | NeurIPS 2023 Datasets and Benchmarks | 믿음과 행동의 질문 구분 |
-| no.4 MafiaScope | preprint | probe 방식, 가장 가까운 선행연구 |
-| no.5 Auditing Belief-Conditioned Agents | preprint | 믿음-행동 불일치 |
-| no.6 Avalon-ToM-Bench | preprint | 추론 대 행동의 반례 |
-| no.7 WOLF | NeurIPS 2025 **workshop** | 발화 단위 의심 측정 |
-| no.8 Werewolf Arena | preprint | 게임에 영향 없는 중간 투표 |
-| no.9 Easier to Mislead | Findings of EACL 2027 | 옳은 답과 틀린 답의 비대칭 |
-| no.10 Accuser or Accusation | EMNLP 2026 | 지목 발언이 믿음에 주는 영향 |
-| no.11 Resistance-Receptivity | preprint | 틀린 답 거부와 옳은 답 수용의 맞교환 |
-| no.12 Sycophancy | arXiv | 틀린 답 제안의 영향 |
-| no.13 Cost of Consensus | ACM CAIS (arXiv 표기) | 작은 모델끼리의 토론이 주는 손해 |
-| no.14 SimToM | ACL 2024 | 처치: 각자의 입장에서 생각 |
-| no.15 ReCon | Findings of ACL 2024 | 처치: 사회적 추론 게임의 관점 전환 |
-| no.16 Consider the Opposite | JPSP 1984 | 사람 대상 처치: 반대로 생각하기 |
-| no.17 Implementation Intentions | Adv. Exp. Soc. Psychol. 2006 | 사람 대상 처치: 만약-그러면 계획 |
-| no.18 Perspective Mistaking | JPSP 2018 | 사람에게는 관점 취하기가 효과 없음 |
-| no.19 Knowing Others' Preferences | JPSP 2010 | 남의 선호를 먼저 알면 결정이 나빠짐 |
-| no.20 Belief-Action Gap | arXiv | MI: 추론 중 행동이 굳는 시점 |
-| no.21 Tool Necessity | NeurIPS 2026 (arXiv 표기) | MI: 아는 방향과 하는 방향의 분리 |
-| no.22 Interpretability without Actionability | arXiv | MI: 고치기가 어렵다는 반대 증거 |
-| no.23 Truth Is Overridden | arXiv | MI: 의견이 지식을 덮는 층 |
-| no.24 Agree Anyway | arXiv | MI: 알면서 동의하기와 거짓말의 공통 헤드 |
-| no.25 Among Us | NeurIPS 2025 (arXiv 표기) | MI: 게임 속 거짓말 probe |
-| no.26 Broken Links | arXiv | MI: 가장 겹치는 선행연구 |
+중요도는 이 연구에 얼마나 직접 쓰이는지다. 논문 자체의 질이 아니다. ★5 꼭 정독, ★4 관련된 절 정독, ★3 훑어보기, ★2 필요할 때 찾아보기. 논문리딩 노트의 `priority`와 같다.
+
+| 논문 | 중요도 | 게재처 | 이 연구에서의 역할 |
+|---|---|---|---|
+| no.1 Bridging | ★★★★★ | ICLR 2026 **workshop** | 정답 주입, gap의 정의 |
+| no.2 SimpleToM | ★★★★★ | ICLR 2026 | 추론과 적용의 분리 |
+| no.3 BigToM | ★★★★ | NeurIPS 2023 Datasets and Benchmarks | 믿음과 행동의 질문 구분 |
+| no.4 MafiaScope | ★★★★★ | preprint | probe 방식, 가장 가까운 선행연구 |
+| no.5 Auditing Belief-Conditioned Agents | ★★★★ | preprint | 믿음-행동 불일치 |
+| no.6 Avalon-ToM-Bench | ★★★★ | preprint | 추론 대 행동의 반례 |
+| no.7 WOLF | ★★ | NeurIPS 2025 **workshop** | 발화 단위 의심 측정 |
+| no.8 Werewolf Arena | ★★★ | preprint | 게임에 영향 없는 중간 투표 |
+| no.9 Easier to Mislead | ★★★★ | Findings of EACL 2027 | 옳은 답과 틀린 답의 비대칭 |
+| no.10 Accuser or Accusation | ★★★★ | EMNLP 2026 | 지목 발언이 믿음에 주는 영향 |
+| no.11 Resistance-Receptivity | ★★★★ | preprint | 틀린 답 거부와 옳은 답 수용의 맞교환 |
+| no.12 Sycophancy | ★★★ | arXiv | 틀린 답 제안의 영향 |
+| no.13 Cost of Consensus | ★★ | ACM CAIS (arXiv 표기) | 작은 모델끼리의 토론이 주는 손해 |
+| no.14 SimToM | ★★ | ACL 2024 | 처치: 각자의 입장에서 생각 |
+| no.15 ReCon | ★★★ | Findings of ACL 2024 | 처치: 사회적 추론 게임의 관점 전환 |
+| no.16 Consider the Opposite | ★★ | JPSP 1984 | 사람 대상 처치: 반대로 생각하기 |
+| no.17 Implementation Intentions | ★★★ | Adv. Exp. Soc. Psychol. 2006 | 사람 대상 처치: 만약-그러면 계획 |
+| no.18 Perspective Mistaking | ★★ | JPSP 2018 | 사람에게는 관점 취하기가 효과 없음 |
+| no.19 Knowing Others' Preferences | ★★ | JPSP 2010 | 남의 선호를 먼저 알면 결정이 나빠짐 |
+| no.20 Belief-Action Gap | ★★★★ | arXiv | MI: 추론 중 행동이 굳는 시점 |
+| no.21 Tool Necessity | ★★★★★ | NeurIPS 2026 (arXiv 표기) | MI: 아는 방향과 하는 방향의 분리 |
+| no.22 Interpretability without Actionability | ★★★★★ | arXiv | MI: 고치기가 어렵다는 반대 증거 |
+| no.23 Truth Is Overridden | ★★★★★ | arXiv | MI: 의견이 지식을 덮는 층 |
+| no.24 Agree Anyway | ★★★★ | arXiv | MI: 알면서 동의하기와 거짓말의 공통 헤드 |
+| no.25 Among Us | ★★★ | NeurIPS 2025 (arXiv 표기) | MI: 게임 속 거짓말 probe |
+| no.26 Broken Links | ★★★★★ | arXiv | MI: 가장 겹치는 선행연구 |
 
 ---
 
