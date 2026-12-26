@@ -77,10 +77,10 @@ Gandhi, Fränken, Gerstenberg, Goodman. NeurIPS 2023 Datasets and Benchmarks Tra
 
 ### no.4 MafiaScope
 
-**MafiaScope: Inspecting Multi-Agent Reasoning in Social Deduction Games**
-Karpov, Grigorenko, Ayuyev. preprint. [arXiv:2607.10645](https://arxiv.org/abs/2607.10645) (v3, 2026-10-30), [코드](https://github.com/karpovilia/mafiascope). 부록을 뺀 본문을 읽음.
+**[[MafiaScope - Inspecting Multi-Agent Reasoning in Social Deduction Games|MafiaScope: Inspecting Multi-Agent Reasoning in Social Deduction Games]]**
+Karpov, Grigorenko, Ayuyev. preprint. [arXiv:2607.10645](https://arxiv.org/abs/2607.10645) (v3, 2026-10-30), [코드](https://github.com/karpovilia/mafiascope). 본문과 부록을 읽음.
 
-- **인용할 때 주의**: "용의자-투표 86% 일치"는 204표 중 176표(86.3%)이고 **비마피아만** 센 값이다. 7인 게임, 러시아어, DeepSeek 30게임이라 우리 수치와 바로 비교할 수 없다. 같은 상태에서 반복한 probe는 답 쌍의 46.7%가 불일치했다(주로 소개와 밤 단계).
+- **인용할 때 주의**: "용의자-투표 86% 일치"는 204표 중 176표(86.3%)이고 **비마피아만** 센 값이다. 7인 게임, 러시아어, DeepSeek 30게임이라 우리 수치와 바로 비교할 수 없다. 다른 묶음에서는 59.6%(DeepSeek 혼합)와 99.1%(GPT-4o-mini)로 크게 달랐다. 같은 상태에서 반복한 probe는 답 쌍의 46.7%가 불일치했지만 소개와 밤 단계에 몰려 있고, 투표(0/20)와 토론(0/10)에서는 없었다.
 - **한 줄 요약**: 마피아 게임에서 발언마다 에이전트의 context 복사본에 질문해, 게임을 건드리지 않고 믿음의 변화를 기록하는 도구.
 - **가져오는 것**: context 복사 probe와, 상대의 자기보고를 정답으로 쓰는 2차 믿음 채점.
 - **다른 것**: 상대의 **실제 투표**를 예측한 정확도는 보고하지 않는다. 다시 실행하는 실험은 발언을 바꾸는 것이고 정답 역할을 주입하지는 않는다.
