@@ -24,6 +24,13 @@ tags:
 | no.10 Accuser or Accusation | EMNLP 2026 | 지목 발언이 믿음에 주는 영향 |
 | no.11 Resistance-Receptivity | preprint | 틀린 답 거부와 옳은 답 수용의 맞교환 |
 | no.12 Sycophancy | arXiv | 틀린 답 제안의 영향 |
+| no.13 Cost of Consensus | ACM CAIS (arXiv 표기) | 작은 모델끼리의 토론이 주는 손해 |
+| no.14 SimToM | ACL 2024 | 처치: 각자의 입장에서 생각 |
+| no.15 ReCon | Findings of ACL 2024 | 처치: 사회적 추론 게임의 관점 전환 |
+| no.16 Consider the Opposite | JPSP 1984 | 사람 대상 처치: 반대로 생각하기 |
+| no.17 Implementation Intentions | Adv. Exp. Soc. Psychol. 2006 | 사람 대상 처치: 만약-그러면 계획 |
+| no.18 Perspective Mistaking | JPSP 2018 | 사람에게는 관점 취하기가 효과 없음 |
+| no.19 Knowing Others' Preferences | JPSP 2010 | 남의 선호를 먼저 알면 결정이 나빠짐 |
 
 ---
 
@@ -141,6 +148,7 @@ Hussain, Nielbo. preprint. [arXiv:2608.11247](https://arxiv.org/abs/2608.11247) 
 - **한 줄 요약**: 틀린 동료 답을 거부하는 힘(Resistance)과 옳은 동료 답을 받아들이는 힘(Receptivity)을 함께 재면, 완화 방법들은 하나를 얻고 하나를 잃는다.
 - **가져오는 것**: 틀린 답을 거르는 비율만 보면 안 되고, 옳은 답을 받아들이는지도 함께 봐야 한다는 점.
 - **참고할 결과**: 만장일치로 틀린 답이 맞힌 답을 뒤집은 비율은 MMLU 22.8%, GPQA 54.8%, SimpleQA 71.0%다.
+- **처치에 쓴 결과** (2026-12-26에 본문 5~8절을 더 읽음): 먼저 단계별로 추론하게 한 조건만 둘을 함께 올렸다. 풀이로 답을 끌어낼 수 있는 MMLU 과목에서 거부 +7.2%p, 수용 +9.6%p. 외워야 아는 과목과 다른 두 데이터셋에서는 이득이 없었다.
 
 ### no.12 Sycophancy
 
@@ -150,6 +158,66 @@ Sharma, Tong, Korbak, Duvenaud, Askell, Bowman 외. [arXiv:2310.13548](https://a
 - **한 줄 요약**: 사람의 피드백으로 학습한 어시스턴트가 사용자의 의견에 맞춰 답을 바꾸는 경향을 보였다.
 - **가져오는 것**: 틀린 답을 제안하고 정확도 변화를 재는 방식.
 - **참고할 결과**: 사용자가 틀린 답을 제안하면 정확도가 최대 27% 떨어졌다(LLaMA 2).
+
+---
+
+## 개선 처치의 근거
+
+2026-12-26에 추가했다. [[개선 설계]]에서 쓴다.
+
+### no.13 Cost of Consensus
+
+**The Cost of Consensus: Isolated Self-Correction Prevails Over Unguided Homogeneous Multi-Agent Debate**
+Bertalanič, Fortuna. ACM Conference on AI and Agentic Systems(arXiv 표기 기준). [arXiv:2605.00914](https://arxiv.org/abs/2605.00914) (2026-04-29). 초록만 읽음.
+
+- **한 줄 요약**: 7~8B 모델 10개가 토론하면 혼자 고칠 때보다 토큰은 2.1~3.4배 쓰고 정확도는 같거나 낮다. 다수의 답을 그대로 받아들이는 비율이 최대 85.5%다.
+- **다른 것**: 정답이 있는 수학·지식 문제다. 우리는 정보가 비대칭이고 속이는 사람이 있다.
+
+### no.14 SimToM
+
+**Think Twice: Perspective-Taking Improves Large Language Models' Theory-of-Mind Capabilities**
+Wilf, Lee, Liang, Morency. ACL 2024. [arXiv:2311.10227](https://arxiv.org/abs/2311.10227), [학회 페이지](https://aclanthology.org/2024.acl-long.451). 방법과 결과 부분을 읽음.
+
+- **한 줄 요약**: 인물이 아는 사건만 먼저 추린 뒤, 두 번째 호출에서 ToM 질문에 답하게 한다.
+- **참고할 결과**: BigToM 틀린 믿음 문항에서 GPT-3.5가 기본보다 29.5%p 올랐다. GPT-4는 조금 떨어졌다. 한 프롬프트로 합치면 같은 이득이 없었다.
+- **다른 것**: 이야기 속 인물이 무엇을 보았는지가 분명하다. 마피아 게임의 토론은 모두가 들으므로 추릴 정보가 적다.
+
+### no.15 ReCon
+
+**Avalon's Game of Thoughts: Battle Against Deception through Recursive Contemplation**
+Wang 외. Findings of ACL 2024("Boosting LLM Agents with Recursive Contemplation for Effective Deception Handling"로 게재). [arXiv:2310.01320](https://arxiv.org/abs/2310.01320). 초록과 절제 실험 부분을 읽음.
+
+- **한 줄 요약**: 아발론에서 발언 전에 남의 역할을 추정하고(1차), 내 말이 남에게 어떻게 들릴지 따져(2차) 고친다.
+- **참고할 결과**: 두 관점 전환은 선한 편일 때 특히 도움이 됐다. 양쪽 모두 CoT를 쓰면 선한 편의 승률은 15.0%, 양쪽 모두 ReCon을 쓰면 19.4%다. 속이는 쪽이 유리한 것은 우리 결과와 같다.
+
+### no.16 Consider the Opposite
+
+**Considering the opposite: A corrective strategy for social judgment**
+Lord, Lepper, Preston. Journal of Personality and Social Psychology 47(6), 1231–1243 (1984). DOI 10.1037/0022-3514.47.6.1231. 초록만 확인.
+
+- **한 줄 요약**: 두 실험에서 반대 가능성을 생각하게 하면, 공정하고 편향 없이 판단하라는 지시보다 편향이 더 줄었다.
+
+### no.17 Implementation Intentions
+
+**Implementation intentions and goal achievement: A meta-analysis of effects and processes**
+Gollwitzer, Sheeran. Advances in Experimental Social Psychology 38, 69–119 (2006). DOI 10.1016/S0065-2601(06)38002-1. 초록 수준만 확인.
+
+- **한 줄 요약**: "만약 X면 Y를 한다"는 계획이 목표 달성을 높였다. 독립 검증 94개, d = 0.65.
+- **다른 것**: 사람의 의도-행동 간극에 대한 연구다. LLM의 gap에 적용한 연구는 찾지 못했다(검색 한 번).
+
+### no.18 Perspective Mistaking
+
+**Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective**
+Eyal, Steffel, Epley. Journal of Personality and Social Psychology 114(4), 547–571 (2018). DOI 10.1037/pspa0000115. 초록만 읽음.
+
+- **한 줄 요약**: 실험 25개에서 남의 입장을 상상하게 해도 정확도가 오르지 않았고, 대화로 직접 물어보면 올랐다.
+
+### no.19 Knowing Others' Preferences
+
+**Knowing others' preferences degrades the quality of group decisions**
+Mojzisch, Schulz-Hardt. Journal of Personality and Social Psychology 98(5), 794–808 (2010). DOI 10.1037/a0017627. 초록만 확인.
+
+- **한 줄 요약**: 실험 4개에서 토론을 시작할 때 남의 선호를 알면 정보에 덜 주의를 기울여 숨은 정답을 덜 찾았다.
 
 ---
 
