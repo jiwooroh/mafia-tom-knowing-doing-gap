@@ -29,7 +29,7 @@
 
 ### `analysis/`
 
-`thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
+`crowd_posthoc.py`는 실험 1과 2에서 투표가 다수를 따라가는지 센다. `thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
 
 ### `tests/`
 
