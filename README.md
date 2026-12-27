@@ -24,13 +24,14 @@
 | 2 | [mafia_tom_treatments.ipynb](notebooks/mafia_tom_treatments.ipynb) | 저장된 투표 시점에 처치를 붙여 다시 투표 | 실행 전 |
 | 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 완료 |
 | 4 | [mafia_tom_causes.ipynb](notebooks/mafia_tom_causes.ipynb) | 직접 쓴 기록에서 지목 수, 마피아 수, 행동 규칙을 바꿔 오투표의 원인을 나눔 | 완료 |
-| 5 | [mafia_tom_mentions.ipynb](notebooks/mafia_tom_mentions.ipynb) | 지목이 belief를 바꾸는지 action만 바꾸는지, 이름과 의심 중 무엇이 원인인지 나눔 | 실행 전 |
+| 5 | [mafia_tom_mentions.ipynb](notebooks/mafia_tom_mentions.ipynb) | 지목이 belief를 바꾸는지 action만 바꾸는지, 이름과 의심 중 무엇이 원인인지 나눔 | 8B 실행 중 |
+| 6 | [mafia_tom_prior_treatments.ipynb](notebooks/mafia_tom_prior_treatments.ipynb) | SimpleToM과 Bridging의 처치가 틀린 투표를 줄이는지 확인 | 8B 대기 중 |
 
-2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4번과 5번은 혼자 돌아간다.
+2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4~6번은 혼자 돌아간다. 모든 노트북은 `BACKEND`로 Qwen3 8B(`colab_qwen`), 14B(`qwen14b`), 32B(`qwen32b`)를 고른다.
 
 ### `analysis/`
 
-실험 번호는 [결과](docs/결과.md)와 같다. `figures.py`는 결과 문서의 그림(`docs/figures/`)을 그린다. `belief_action.py`는 실험 1~4에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1~3에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 실험 5의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 실험 4의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
+실험 번호는 [결과](docs/결과.md)와 같다. `figures.py`는 결과 문서의 그림(`docs/figures/`)을 그린다. `belief_action.py`는 실험 1~4에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1~3에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 실험 5의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 실험 4의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다. `build_all_experiments.py`는 모든 실험을 Kaggle 노트북 하나로 묶는다.
 
 ### `tests/`
 
@@ -43,6 +44,12 @@
 3. 설정 셀의 `RUN`을 `"pilot"`으로 바꾸면 30게임이 돈다. 결과는 Google Drive에 저장되고, 끊기면 다시 실행해 이어간다.
 
 `mafia_tom_thoughts.ipynb`는 Kaggle(T4 × 2)에서도 돈다. 파일럿 결과를 비공개 데이터셋으로 올려 연결하고 `RUN`을 `"pilot"`으로 바꾼다.
+
+한 모델로 모든 실험을 돌리려면 아래처럼 노트북을 만들어 Kaggle에 올리고, GPU를 T4 × 2로 바꾼 뒤 Save & Run All을 누른다. 12시간 안에 끝나지 않으면 그 출력을 입력으로 연결해 다시 실행하면 이어서 돈다.
+
+```bash
+python analysis/build_all_experiments.py qwen14b all_qwen14b.ipynb
+```
 
 DeepSeek로 돌리려면 `BACKEND`를 `"deepseek"`으로 바꾸고, 코랩 보안 비밀(또는 환경변수)에 `DEEPSEEK_API_KEY`를 넣는다. 투표 공개 방식은 `VOTE_REVEAL`(`full`, `counts`, `result`)로 고른다. GPU가 없는 곳에서는 무작위 응답(mock)으로 돌아 코드만 확인한다.
 

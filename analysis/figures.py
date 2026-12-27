@@ -1,6 +1,7 @@
 """Draws the figures in docs/figures/ as SVG, with the values in the tables of docs/결과.md.
 
-The colors are the Obsidian theme's own colors (light and dark). Each file follows the light or dark setting of the system.
+Data colors come from the palette picked for the project (blue, red, purple, gray). Text and background follow the light or dark
+setting of the system, with the Obsidian theme's colors.
 Usage: python analysis/figures.py
 """
 from pathlib import Path
@@ -11,10 +12,9 @@ STYLE = """<style>
 text{font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-size:13px;fill:#24292F}
 .t{font-size:16px;font-weight:600}.m{fill:#57606A}.s{font-size:12px}.b{font-weight:600}
 .bg{fill:#FFFFFF}.grid{stroke:#dededf}.ci{stroke:#24292F;stroke-width:1.5}.link{stroke:#6E7781;stroke-width:2}
-.c1{fill:#0969DA}.c2{fill:#BC4C00}.c3{fill:#8250DF}.c4{fill:#6E7781}.on{fill:#FFFFFF}.ring{stroke:#FFFFFF;stroke-width:2}
+.c1{fill:#3478F7}.c2{fill:#EB4E3E}.c3{fill:#A457D7}.c4{fill:#8E8E93}.on{fill:#FFFFFF}.ring{stroke:#FFFFFF;stroke-width:2}
 @media (prefers-color-scheme:dark){
-text{fill:#F8F8F2}.m{fill:#949FBE}.bg{fill:#282A36}.grid{stroke:#424257}.ci{stroke:#F8F8F2}.link{stroke:#949FBE}
-.c1{fill:#8BE9FD}.c2{fill:#FFB86C}.c3{fill:#BD93F9}.c4{fill:#6272A4}.on{fill:#21222C}.on4{fill:#F8F8F2}.ring{stroke:#282A36}}
+text{fill:#F8F8F2}.m{fill:#949FBE}.bg{fill:#282A36}.grid{stroke:#424257}.ci{stroke:#F8F8F2}.link{stroke:#949FBE}.ring{stroke:#282A36}}
 </style>"""
 
 
@@ -65,7 +65,7 @@ def stacked(name, title, sub, rows):
             w = (RIGHT - LEFT) * v / sum(parts)
             body += f'<rect class="{cls}" x="{x:.1f}" y="{y}" width="{max(w - 2, 1):.1f}" height="28" rx="4"/>'
             if w > 12:   # a narrow part has no room for the percent sign
-                body += text(x + w / 2 - 1, y + 19, f"{v}%" if w > 40 else v, "on b s" + (" on4" if cls == "c4" else ""), "middle")
+                body += text(x + w / 2 - 1, y + 19, f"{v}%" if w > 40 else v, "on b s", "middle")
             x += w
     save(name, title, sub, 100 + len(rows) * 42 + 12, body)
 
@@ -105,13 +105,13 @@ def dumbbell(name, title, sub, rows, kinds):
 
 
 if __name__ == "__main__":
-    stacked("belief_action", "틀린 투표는 대부분 belief부터 틀렸다", "Experiment 1, 2. town의 투표를 belief와 action의 정답 여부로 나눔",
+    stacked("belief_action", "틀린 투표는 대부분 belief부터 틀렸다", "Experiment 1, 2. 시민의 투표를 belief와 action의 정답 여부로 나눔",
             [("Full reveal (Exp. 1)", 50, 8, 4, 38), ("Counts only", 51, 5, 5, 40), ("Outcome only", 56, 5, 6, 33), ("전체", 53, 6, 5, 37)])
     bars("police_steps", "확률로는 알지만, 고르고 투표하면서 놓친다", "Experiment 2. 마피아를 아는 경찰이 실제 마피아를 가리킨 비율, 63표. 선은 95% CI",
          [("역할 확률이 가장 높은 사람", [(97, 0, 0)]), ("belief (한 명 고르기)", [(84, 72, 96)]), ("action (투표)", [(76, 62, 89)])], [("c1", "")])
     dumbbell("crowd_replay", "정답을 알려줘도 토론의 영향이 남는다", "Experiment 3. 토론에서 가장 많이 언급된 사람에 따른 투표 정확도 (%)",
              [("Act-only", 81, 15), ("Predict→Act", 73, 22), ("Verified truth", 99, 82), ("Right answer", 88, 62), ("Wrong answer", 29, 4),
-              ("Wrong answer, no log", 1, 1)], [("c1", "마피아가 가장 많이 언급됨"), ("c2", "town이 가장 많이 언급됨")])
+              ("Wrong answer, no log", 1, 1)], [("c1", "마피아가 가장 많이 언급됨"), ("c2", "시민이 가장 많이 언급됨")])
     bars("accusers", "한 명만 지목해도 거의 모두 틀린다", "Experiment 5. 마피아를 아는 경찰의 틀린 투표, 마피아 2명. 선은 95% CI",
          [("지목 0명", [(11, 5, 17), (0, 0, 0)]), ("지목 1명", [(99, 97, 100), (91, 85, 96)]), ("지목 3명", [(100, 100, 100), (100, 100, 100)])],
          [("c2", "규칙 없음"), ("c3", "행동 규칙을 알려줌")])
