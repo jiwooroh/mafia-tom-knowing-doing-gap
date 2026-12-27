@@ -19,7 +19,9 @@ def load(name):
 
 @pytest.fixture(scope="module")
 def nb():
-    return load("mafia_tom_thoughts.ipynb")
+    out = load("mafia_tom_thoughts.ipynb")
+    out["PORTS"] = []   # the server cell is not loaded
+    return out
 
 
 @pytest.fixture(scope="module")
@@ -122,3 +124,28 @@ def test_reading_sheet_puts_wrong_police_votes_first(nb, votes):
     assert (sheet.my_label == "").all() and len(sheet) == sum(r["think"] for r in rows)
     first = [bool(k) and v not in m for k, v, m in zip(sheet.known_mafia, sheet.vote, sheet.mafia)]
     assert first == sorted(first, reverse=True)
+
+
+def test_time_limit_stops_cleanly_and_can_continue(nb, votes, tmp_path):
+    jobs, f, hours = nb["make_jobs"](votes), tmp_path / "t.jsonl", nb["CFG"]["max_hours"]
+    nb["CFG"]["max_hours"] = 0
+    assert nb["run_all"](nb["MockClient"](), jobs, f) == []
+    nb["CFG"]["max_hours"] = hours
+    assert len(nb["run_all"](nb["MockClient"](), jobs, f)) == len(jobs)
+
+
+def test_server_speed_reads_the_last_log_line(nb, monkeypatch):
+    line = "Avg generation throughput: {} tokens/s, Running: {} reqs, Waiting: 0 reqs\n"
+    monkeypatch.setitem(nb, "PORTS", [8000])
+    monkeypatch.setattr(nb["Path"], "read_text", lambda *a, **k: line.format(27.6, 1) + line.format(151.2, 16))
+    assert nb["server_speed"]() == "151.2 tokens/s for 16 requests"
+
+
+def test_a_cut_thought_still_gives_a_vote(nb, votes):
+    v = next(v for v in votes if v["known_mafia"])
+
+    class Cut:
+        def chat(self, *a):
+            return "<think>\nI suspect" + nb["CUT"] + json.dumps({"vote": v["options"][0]})
+    row = nb["run_vote"](Cut(), (v, "as_played", True, 0))
+    assert row["unfinished"] and row["vote"] == v["options"][0] and row["thought"] == "I suspect"

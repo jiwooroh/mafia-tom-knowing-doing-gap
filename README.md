@@ -9,7 +9,9 @@
 | 파일 | 내용 |
 |---|---|
 | [실험 설계](docs/실험%20설계.md) | 질문, 가설, 규칙, 지표, 분석 계획, 판단 기준 |
+| [파일럿 설계 현황](docs/파일럿%20설계%20현황.md) | 생각 과정 실험의 조건, 규모, 바꾼 이유 |
 | [결과](docs/결과.md) | 파일럿 결과와 선행 연구 비교 |
+| [추가 실험 방향](docs/추가%20실험%20방향.md) | 다음 실험 후보와 추천 순서 |
 | [개선 설계](docs/개선%20설계.md) | 드러난 한계, 효과가 알려진 처치, 다른 연구 아이디어 |
 | [MI 계획](docs/MI%20계획.md) | 간극이 모델 안의 어디서 생기는지 찾는 계획과 읽는 순서 |
 | [reference](docs/reference.md) | 참고 논문 26편, 중요도, 이 연구와의 관계 |
@@ -20,9 +22,13 @@
 |---|---|---|---|
 | 1 | [mafia_tom_pilot.ipynb](notebooks/mafia_tom_pilot.ipynb) | 게임, probe, 2단계 재실행, 분석까지 전체 코드 | 세 공개 방식 모두 완료 |
 | 2 | [mafia_tom_treatments.ipynb](notebooks/mafia_tom_treatments.ipynb) | 저장된 투표 시점에 처치를 붙여 다시 투표 | 실행 전 |
-| 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 실행 전 |
+| 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 완료 |
 
 2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다.
+
+### `analysis/`
+
+`thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
 
 ### `tests/`
 
@@ -33,6 +39,8 @@
 1. [Google Colab](https://colab.research.google.com)에 `notebooks/mafia_tom_pilot.ipynb`를 업로드하고 런타임을 T4 GPU로 바꾼다.
 2. 그대로 모두 실행하면 2게임 dry run이 돈다.
 3. 설정 셀의 `RUN`을 `"pilot"`으로 바꾸면 30게임이 돈다. 결과는 Google Drive에 저장되고, 끊기면 다시 실행해 이어간다.
+
+`mafia_tom_thoughts.ipynb`는 Kaggle(T4 × 2)에서도 돈다. 파일럿 결과를 비공개 데이터셋으로 올려 연결하고 `RUN`을 `"pilot"`으로 바꾼다.
 
 DeepSeek로 돌리려면 `BACKEND`를 `"deepseek"`으로 바꾸고, 코랩 보안 비밀(또는 환경변수)에 `DEEPSEEK_API_KEY`를 넣는다. 투표 공개 방식은 `VOTE_REVEAL`(`full`, `counts`, `result`)로 고른다. GPU가 없는 곳에서는 무작위 응답(mock)으로 돌아 코드만 확인한다.
 
