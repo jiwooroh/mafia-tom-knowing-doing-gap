@@ -24,12 +24,13 @@
 | 2 | [mafia_tom_treatments.ipynb](notebooks/mafia_tom_treatments.ipynb) | 저장된 투표 시점에 처치를 붙여 다시 투표 | 실행 전 |
 | 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 완료 |
 | 4 | [mafia_tom_causes.ipynb](notebooks/mafia_tom_causes.ipynb) | 직접 쓴 기록에서 지목 수, 마피아 수, 행동 규칙을 바꿔 오투표의 원인을 나눔 | 완료 |
+| 5 | [mafia_tom_mentions.ipynb](notebooks/mafia_tom_mentions.ipynb) | 지목이 belief를 바꾸는지 action만 바꾸는지, 이름과 의심 중 무엇이 원인인지 나눔 | 실행 전 |
 
-2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4번은 혼자 돌아간다.
+2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4번과 5번은 혼자 돌아간다.
 
 ### `analysis/`
 
-`belief_action.py`는 실험 1~3에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1과 2에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 원인 나누기 실험의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
+실험 번호는 [결과](docs/결과.md)와 같다. `belief_action.py`는 실험 1~4에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1~3에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 실험 5의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 실험 4의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
 
 ### `tests/`
 

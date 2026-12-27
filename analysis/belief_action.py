@@ -1,8 +1,8 @@
-"""Belief versus action in experiments 1 to 3.
+"""Belief versus action in experiments 1 to 4.
 
 Belief: the answer to "which living player do you believe is most likely to be mafia?", asked privately before the vote.
 Action: the vote. Role probabilities, asked separately, are a second measure of belief.
-Usage: python analysis/belief_action.py <folder with colab_qwen_pilot_v4*> [thoughts.jsonl of experiment 3]
+Usage: python analysis/belief_action.py <folder with colab_qwen_pilot_v4*> [thoughts.jsonl of experiment 4]
 """
 import collections
 import json
@@ -105,11 +105,11 @@ def net(d, a, b, n=4000):
     return f"{100 * x[:, 0].sum() / x[:, 1].sum():+.1f} [{lo:.1f}, {hi:.1f}]"
 
 
-def experiment_1(d):
+def game_votes(d):
     for who, g in (("town", d), ("police who know a mafia member", d[d.knows]), ("town, day 1", d[d.day == 1]), ("town, day 2", d[d.day == 2])):
         out = {m: {name: share(g[g["mode"] == m], *spec) for name, spec in METRICS.items()} for m in MODES}
         out["All 90 games"] = {name: share(g, *spec) for name, spec in METRICS.items()}
-        print(f"\n== Experiment 1, {who}\n{pd.DataFrame(out).to_string()}")
+        print(f"\n== Experiments 1 and 2, {who}\n{pd.DataFrame(out).to_string()}")
     for day in (1, 2):
         print(f"\nDay {day}, change against full reveal")
         for name in ("belief_ok", "action_ok", "same", "right_wrong", "wrong_right"):
@@ -131,7 +131,7 @@ def experiment_1(d):
     print(f"  {len(w)} wrong votes: highest probability {int(w.known_most_likely.sum())} (alone {int(w.known_alone_most_likely.sum())}), suspect is mafia {int(w.belief_ok.sum())}")
 
 
-def experiment_2(root):
+def predict_act_votes(root):
     """Predict then act: the model states role probabilities, sees them, and votes. Belief = highest mafia probability."""
     rows = []
     for mode, suffix in MODES.items():
@@ -147,10 +147,10 @@ def experiment_2(root):
     d = pd.DataFrame(rows)
     specs = {k: v for k, v in METRICS.items() if not k.startswith("noise")}
     out = {m: {name: share(d if m == "All" else d[d["mode"] == m], *spec) for name, spec in specs.items()} for m in [*MODES, "All"]}
-    print(f"\n== Experiment 2, predict then act\n{pd.DataFrame(out).to_string()}")
+    print(f"\n== Experiment 3, predict then act\n{pd.DataFrame(out).to_string()}")
 
 
-def experiment_3(path, d):
+def thoughts_votes(path, d):
     """The beliefs come from the original game, because this experiment asked only for votes."""
     belief = {(r.code, r.id): r.belief_ok for r in d[d.knows].itertuples()}
     rows = []
@@ -161,17 +161,17 @@ def experiment_3(path, d):
             rows.append({"game": r["game_id"], "version": r["version"], "think": r["think"], "belief_ok": belief[key],
                          "belief_wrong": not belief[key], "wrong": r["vote"] not in r["mafia"]})
     t = pd.DataFrame(rows)
-    print("\n== Experiment 3, wrong votes by the belief in the original game")
+    print("\n== Experiment 4, wrong votes by the belief in the original game")
     for (version, think), g in t.groupby(["version", "think"]):
         print(f"{version}, thinking {think}: belief right {share(g, 'belief_ok', 'wrong')} | belief wrong {share(g, 'belief_wrong', 'wrong')}")
 
 
 def main(root, thoughts=None):
     d = read(root)
-    experiment_1(d)
-    experiment_2(root)
+    game_votes(d)
+    predict_act_votes(root)
     if thoughts:
-        experiment_3(thoughts, d)
+        thoughts_votes(thoughts, d)
 
 
 if __name__ == "__main__":

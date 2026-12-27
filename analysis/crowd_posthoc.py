@@ -57,7 +57,7 @@ for mode, suffix in MODES.items():
             info[mode, f"{v['game_id']}_d{v['day']}_{v['by']}"] = r
             if not v["fallback"] and v["role"] != "mafia": rows.append(r)
 g = pd.DataFrame(rows)
-print("=== Experiment 1 (game votes)")
+print("=== Experiments 1 and 2 (game votes)")
 for mode in [*MODES, "all"]:
     d = g if mode == "all" else g[g["mode"] == mode]
     print(f"\n-- {mode}")
@@ -71,7 +71,7 @@ for mode in [*MODES, "all"]:
             for c, y in (("known_top", x[x.top_list.map(bool)]), ("known_lead", x[x.has_lead])):
                 print(f"   {c}: yes {interval(y[y[c]], 'wrong')} | no {interval(y[~y[c]], 'wrong')} | diff no-yes {interval(y.assign(no=~y[c]), 'wrong', 'no')}")
 
-print("\n=== Experiment 2 (replayed votes)")
+print("\n=== Experiment 3 (replayed votes)")
 s = []
 for mode, suffix in MODES.items():
     for l in open(f"{root}/colab_qwen_pilot_v4{suffix}/stage2.jsonl"):
@@ -92,7 +92,7 @@ for mode in [*MODES, "all"]:
         print(f"{c}: top {interval(p, 'top')} | ok when top is mafia {interval(p[p.top_mafia], 'ok')} | when town {interval(p[p.top_town], 'ok')} | wrong n={len(w)} to top {w.top.mean():.2f} (chance {w.chance_top.mean():.2f})")
         print(f"     police who know: ok {interval(k, 'ok')} | known is top {interval(k[k.known_top], 'ok')} | not top {interval(k[~k.known_top], 'ok')} | wrong n={len(kw)} points={kw.point.nunique()} to top {kw.top.mean():.2f} (chance {kw.chance_top.mean():.2f})")
 
-print("\n=== Experiment 2, all modes: accuracy when the most-mentioned player is mafia or town")
+print("\n=== Experiment 3, all modes: accuracy when the most-mentioned player is mafia or town")
 for c in ORDER:
     p = s[s.condition == c].groupby(["game", "mode", "point", "top_town", "top_mafia", "known_top", "knows"]).ok.mean().reset_index()
     q, k = p[p.top_town | p.top_mafia], p[p.knows].assign(wrong=lambda x: 1 - x.ok)
