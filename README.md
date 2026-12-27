@@ -29,7 +29,7 @@
 
 ### `analysis/`
 
-`crowd_posthoc.py`는 실험 1과 2에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 원인 나누기 실험의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
+`belief_action.py`는 실험 1~3에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1과 2에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 원인 나누기 실험의 표가 누구에게 갔는지 센다. `thoughts_posthoc.py`는 생각 과정 실험의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다.
 
 ### `tests/`
 
