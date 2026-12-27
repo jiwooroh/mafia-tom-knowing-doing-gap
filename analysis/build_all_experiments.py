@@ -2,6 +2,7 @@
 
 Usage: python3 analysis/build_all_experiments.py BACKEND OUT.ipynb [step ...]
 BACKEND is colab_qwen (8B), qwen14b or qwen32b. Upload OUT.ipynb to Kaggle, choose GPU T4 x2, then Save Version > Save & Run All.
+On Colab (8B or 14B only) choose a T4 GPU and run all; the results go to Drive.
 The conditions, prompts and sample sizes are those of the single notebooks. Only the model changes.
 """
 import json
@@ -23,6 +24,11 @@ RUN_CELL = '''
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
+if "google.colab" in sys.modules:   # keep the results on Drive. Run all again to continue after a disconnect
+    from google.colab import drive
+    drive.mount("/content/drive")
+    os.environ["ALL_OUT"] = f"/content/drive/MyDrive/mafia-tom/all_{BACKEND}"
+    os.environ["RUNS_DIR"] = os.environ["ALL_OUT"] + "/runs"
 OUT = Path(os.environ.get("ALL_OUT", "/kaggle/working"))
 HOURS = 11.3   # Kaggle stops a session at 12 hours
 start = time.time()
@@ -64,6 +70,7 @@ def build(backend, out, steps, run="pilot"):
     cells = [{"cell_type": "markdown", "metadata": {}, "source": text}] + [
         {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": c} for c in code]
     Path(out).write_text(json.dumps({"cells": cells, "nbformat": 4, "nbformat_minor": 4, "metadata": {
+        "accelerator": "GPU", "colab": {"gpuType": "T4"},
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}, "language_info": {"name": "python"}}}))
 
 
