@@ -13,6 +13,7 @@ STEPS = {  # step: (notebook, extra environment)
     "causes": ("causes", {}),
     "mentions": ("mentions", {}),
     "prior_treatments": ("prior_treatments", {}),
+    "fixes_and_hints": ("fixes_and_hints", {}),
     "games_full": ("pilot", {"VOTE_REVEAL": "full"}),
     "games_counts": ("pilot", {"VOTE_REVEAL": "counts"}),
     "games_result": ("pilot", {"VOTE_REVEAL": "result"}),
