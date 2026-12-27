@@ -119,6 +119,7 @@ knowing-doing gap이 **모델 안의 어디서 생기는지** 찾고, 고칠 수
 | 출발점 | [[SimpleToM - Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs\|no.2 SimpleToM]] | ★★★★★ | 추론은 맞히고 적용은 틀리는 gap |
 | 출발점 | [[Bridging the Gap between Theory of Mind and Action in LLMs\|no.1 Bridging]] | ★★★★★ | 정답을 줘도 남는 gap |
 | 출발점 | [[MafiaScope - Inspecting Multi-Agent Reasoning in Social Deduction Games\|no.4 MafiaScope]] | ★★★★★ | 마피아 게임에서 믿음과 투표를 재는 방법 |
+| 실험 6과 함께 | [[Do LLMs Trust the Accuser or the Accusation - Measuring Belief Shifts in Werewolf\|no.10 Accuser or Accusation]] | ★★★★ | 지목이 belief를 얼마나 옮기는지. 실험 6 결과와 비교 |
 | 1 | [[Why Do LLMs Struggle in Strategic Play - Broken Links Between Observations, Beliefs, and Actions\|no.26 Broken Links]] | ★★★★★ | 가장 겹치는 연구. 차별점을 정하기 전에 꼭 정독 |
 | 2 | [[Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use\|no.21 Tool Necessity]] | ★★★★★ | 2단계 분석의 틀 |
 | 3 | [[Interpretability without Actionability - Mechanistic Methods Cannot Correct Language Model Errors despite Near-Perfect Internal Representations\|no.22 Interpretability without Actionability]] | ★★★★★ | MI로 고치기가 어렵다는 반대 증거 |

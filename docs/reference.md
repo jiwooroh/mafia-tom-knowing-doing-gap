@@ -141,12 +141,13 @@ Qu, Fu, Hu. Findings of EACL 2027 채택. [arXiv:2606.01637](https://arxiv.org/a
 
 ### no.10 Accuser or Accusation
 
-**Do LLMs Trust the Accuser or the Accusation? Measuring Belief Shifts in Werewolf**
-Yang, Wu, Guei, Chen, Wu. EMNLP 2026 본학회 채택. [arXiv:2609.12446](https://arxiv.org/abs/2609.12446) (2026-09-11). 초록과 모델 목록을 읽음.
+**[[Do LLMs Trust the Accuser or the Accusation - Measuring Belief Shifts in Werewolf|Do LLMs Trust the Accuser or the Accusation? Measuring Belief Shifts in Werewolf]]**
+Yang, Wu, Guei, Chen, Wu. EMNLP 2026 본학회 채택. [arXiv:2609.12446](https://arxiv.org/abs/2609.12446) (2026-09-11). 본문과 부록을 읽음.
 
 - **한 줄 요약**: 늑대인간 게임에서 의심·지목 발언 전후로 관찰자의 믿음이 얼마나 바뀌는지를 40개 모델 설정, 1,224개 발언으로 쟀다.
 - **가져오는 것**: 지목 발언 자체가 믿음을 움직인다는 관점. 우리의 "최다 언급자" 분석과 이어진다.
-- **다른 것**: 믿음의 변화를 재고, 우리는 투표가 바뀌는지를 본다. Qwen3-8B도 있지만 추론 모드를 켠 설정이다.
+- **다른 것**: 믿음의 변화만 재고 투표는 재지 않는다. 우리는 마피아를 확실히 아는 경찰의 belief와 투표를 함께 본다. Qwen3-8B와 14B도 있지만 추론 모드를 켠 설정이다.
+- **참고할 결과**: 신뢰하는 사람이 지목하면 그 사람이 늑대여도 지목당한 사람을 똑같이 더 의심한다(+0.96 대 +0.94, −3~+3 척도). 불신하는 늑대의 지목은 큰 모델이 더 잘 버틴다.
 
 ### no.11 Resistance-Receptivity
 
