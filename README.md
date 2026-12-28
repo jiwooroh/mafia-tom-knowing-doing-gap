@@ -20,12 +20,12 @@
 
 | 순서 | 파일 | 내용 | 상태 |
 |---|---|---|---|
-| 1 | [mafia_tom_pilot.ipynb](notebooks/mafia_tom_pilot.ipynb) | 게임, probe, 2단계 재실행, 분석까지 전체 코드 | 8B 완료. 14B는 전체 공개만 완료 |
+| 1 | [mafia_tom_pilot.ipynb](notebooks/mafia_tom_pilot.ipynb) | 게임, probe, 2단계 재실행, 분석까지 전체 코드 | 세 공개 방식 모두 완료 |
 | 2 | [mafia_tom_treatments.ipynb](notebooks/mafia_tom_treatments.ipynb) | 저장된 투표 시점에 처치를 붙여 다시 투표 | 실행 전 |
 | 3 | [mafia_tom_thoughts.ipynb](notebooks/mafia_tom_thoughts.ipynb) | 추론 모드를 켜고 다시 투표해, 경찰이 못 한 것인지 일부러 안 한 것인지 확인 | 완료 |
-| 4 | [mafia_tom_causes.ipynb](notebooks/mafia_tom_causes.ipynb) | 직접 쓴 기록에서 지목 수, 마피아 수, 행동 규칙을 바꿔 오투표의 원인을 나눔 | 8B, 14B, 32B 완료 |
-| 5 | [mafia_tom_mentions.ipynb](notebooks/mafia_tom_mentions.ipynb) | 지목이 belief를 바꾸는지 action만 바꾸는지, 이름과 의심 중 무엇이 원인인지 나눔 | 8B, 14B, 32B 완료 |
-| 6 | [mafia_tom_prior_treatments.ipynb](notebooks/mafia_tom_prior_treatments.ipynb) | SimpleToM과 Bridging의 처치가 틀린 투표를 줄이는지 확인 | 8B, 14B 완료. 32B 실행 중 |
+| 4 | [mafia_tom_causes.ipynb](notebooks/mafia_tom_causes.ipynb) | 직접 쓴 기록에서 지목 수, 마피아 수, 행동 규칙을 바꿔 오투표의 원인을 나눔 | 완료 |
+| 5 | [mafia_tom_mentions.ipynb](notebooks/mafia_tom_mentions.ipynb) | 지목이 belief를 바꾸는지 action만 바꾸는지, 이름과 의심 중 무엇이 원인인지 나눔 | 8B 완료 |
+| 6 | [mafia_tom_prior_treatments.ipynb](notebooks/mafia_tom_prior_treatments.ipynb) | SimpleToM과 Bridging의 처치가 틀린 투표를 줄이는지 확인 | 8B 완료 |
 | 7 | [mafia_tom_fixes_and_hints.ipynb](notebooks/mafia_tom_fixes_and_hints.ipynb) | 자기 확률 보여주기, 조사 결과 위치, 분명한 질문이 틀린 투표를 줄이는지, 가짜 힌트가 늘리는지 확인 | 8B 완료 |
 
 2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4~6번은 혼자 돌아간다. 모든 노트북은 `BACKEND`로 Qwen3 8B(`colab_qwen`), 14B(`qwen14b`), 32B(`qwen32b`)를 고른다.
