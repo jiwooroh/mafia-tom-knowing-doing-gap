@@ -52,6 +52,12 @@
 python analysis/build_all_experiments.py qwen14b all_qwen14b.ipynb
 ```
 
+Kaggle에서 멈춘 실행을 Colab에서 이어 돌리려면 `--continue`를 붙이고 남은 단계만 적는다. 먼저 Kaggle 출력 zip을 드라이브에 `mafia-tom/kaggle_qwen14b.zip`으로 넣는다. 끝난 게임과 투표는 건너뛴다. 32B는 GPU가 두 장 필요해서 Colab에서 돌릴 수 없다.
+
+```bash
+python analysis/build_all_experiments.py qwen14b colab_rest.ipynb games_counts games_result thoughts --continue
+```
+
 DeepSeek로 돌리려면 `BACKEND`를 `"deepseek"`으로 바꾸고, 코랩 보안 비밀(또는 환경변수)에 `DEEPSEEK_API_KEY`를 넣는다. 투표 공개 방식은 `VOTE_REVEAL`(`full`, `counts`, `result`)로 고른다. GPU가 없는 곳에서는 무작위 응답(mock)으로 돌아 코드만 확인한다.
 
 ## 테스트

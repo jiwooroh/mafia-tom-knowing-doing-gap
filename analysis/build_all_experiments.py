@@ -3,6 +3,8 @@
 Usage: python3 analysis/build_all_experiments.py BACKEND OUT.ipynb [step ...]
 BACKEND is colab_qwen (8B), qwen14b or qwen32b. Upload OUT.ipynb to Kaggle, choose GPU T4 x2, then Save Version > Save & Run All.
 On Colab (8B or 14B only) choose a T4 GPU and run all; the results go to Drive.
+To go on with a Kaggle run on Colab, add --continue and list the steps that are left. Put the output of the Kaggle run in Drive as
+mafia-tom/kaggle_BACKEND.zip first. The notebook stops if the zip is missing, so finished work is never repeated.
 The conditions, prompts and sample sizes are those of the single notebooks. Only the model changes.
 """
 import json
@@ -22,7 +24,7 @@ STEPS = {  # step: (notebook, extra environment)
 NOTEBOOKS = Path(__file__).parents[1] / "notebooks"
 
 RUN_CELL = '''
-import json, os, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
 
 if "google.colab" in sys.modules:   # keep the results on Drive. Run all again to continue after a disconnect
@@ -36,6 +38,26 @@ start = time.time()
 # Continue an earlier run if its output is attached as input.
 for old in Path("/kaggle/input").rglob("runs") if Path("/kaggle/input").exists() else []:
     shutil.copytree(old, OUT / "runs", dirs_exist_ok=True)
+if CONTINUE:   # take over the output of a Kaggle run, once: a second import would put old files over newer ones
+    marker = OUT / "imported_from_kaggle"
+    if not marker.exists():
+        source = OUT.parent / f"kaggle_{BACKEND}.zip"
+        if not source.exists():
+            raise SystemExit(f"Put the output of the Kaggle run here first: {source}")
+        with zipfile.ZipFile(source) as z:
+            for name in z.namelist():
+                parts = Path(name).parts
+                if name.endswith("/") or "runs" not in parts or ".." in parts:
+                    continue
+                target = OUT.joinpath(*parts[parts.index("runs"):])
+                target.parent.mkdir(parents=True, exist_ok=True)
+                data = z.read(name)
+                if target.suffix == ".jsonl":
+                    data = data[:data.rfind(b"\\n") + 1]   # a stopped run can leave half a line at the end
+                target.write_bytes(data)
+        marker.write_text(source.name)
+    for folder in sorted((OUT / "runs").glob("*")):
+        print("from Kaggle:", folder.name, "|", len(list(folder.glob("games/*.jsonl"))), "games")
 (OUT / "logs").mkdir(parents=True, exist_ok=True)
 failed = []
 for step, (code, env) in STEPS.items():
@@ -59,7 +81,7 @@ print(f"\\nfinished in {(time.time() - start) / 60:.0f} min | failed: {failed or
 '''
 
 
-def build(backend, out, steps, run="pilot"):
+def build(backend, out, steps, run="pilot", go_on=False):
     packed = {}
     for s in steps:
         name, env = STEPS[s]
@@ -67,7 +89,7 @@ def build(backend, out, steps, run="pilot"):
         packed[s] = ("\n\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "code"), env)
     text = (f"# Mafia ToM: all experiments with `{backend}`\n\nSteps: {', '.join(steps)}. Results go to `runs/`, full logs to `logs/`. "
             "Made by `analysis/build_all_experiments.py`.")
-    code = [f"RUN, BACKEND = {run!r}, {backend!r}\nSTEPS = {packed!r}\nprint(BACKEND, list(STEPS))", RUN_CELL.strip("\n")]
+    code = [f"RUN, BACKEND, CONTINUE = {run!r}, {backend!r}, {go_on!r}\nSTEPS = {packed!r}\nprint(BACKEND, list(STEPS))", RUN_CELL.strip("\n")]
     cells = [{"cell_type": "markdown", "metadata": {}, "source": text}] + [
         {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": c} for c in code]
     Path(out).write_text(json.dumps({"cells": cells, "nbformat": 4, "nbformat_minor": 4, "metadata": {
@@ -76,4 +98,5 @@ def build(backend, out, steps, run="pilot"):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1], sys.argv[2], sys.argv[3:] or list(STEPS))
+    args = [a for a in sys.argv[1:] if a != "--continue"]
+    build(args[0], args[1], args[2:] or list(STEPS), go_on="--continue" in sys.argv)
