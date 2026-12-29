@@ -42,6 +42,10 @@ tags:
 | no.24 Agree Anyway | ★★★★ | ICML 2026 **workshop** | MI: 알면서 동의하기와 거짓말의 공통 헤드 |
 | no.25 Among Us | ★★★ | NeurIPS 2025 (arXiv 표기) | MI: 게임 속 거짓말 probe |
 | no.26 Broken Links | ★★★★★ | arXiv | MI: 가장 겹치는 선행연구 |
+| no.27 Confidence vs Action | ★★★★ | arXiv | 말한 확신과 행동의 불일치 |
+| no.28 Say One Thing Do Another | ★★★★ | arXiv | 말한 확률과 결정이 맞는지 검사 |
+| no.29 Implicit Probabilistic Reasoning | ★★ | TMLR (arXiv 표기) | 묻는 형식에 따라 답이 다름 |
+| no.30 Prompt Format Sensitivity | ★★★ | ICLR 2024 | 프롬프트 형식의 영향 |
 
 ---
 
@@ -285,6 +289,40 @@ Sobotka, Karabag, Topcu. preprint. [arXiv:2605.00226](https://arxiv.org/abs/2605
 - **한 줄 요약**: 불완전 정보 게임 세 종류에서 내부 믿음이 모델의 말보다 정확했고, 행렬 게임에서는 그 믿음대로만 행동해도 약 95%의 게임에서 이득이 늘었다.
 - **가져오는 것**: 선택지 글자 편향 점검.
 - **다른 것**: 끊기는 층을 찾지 못했고, 여러 사람의 지목이 지식을 덮는 상황은 다루지 않는다.
+
+## 묻는 방법의 영향
+
+2026-12-29에 추가했다. 서지 정보는 arXiv 페이지에서 확인했다.
+
+### no.27 Confidence vs Action
+**Knowing What You Know Is Not Enough: Large Language Model Confidences Don't Align With Their Actions**
+Pal, Kitanovski, Liang, Potti, Goldblum. preprint. [arXiv:2511.13240](https://arxiv.org/abs/2511.13240) (v3, 2026-02-09). 초록과 5절, 6.2~6.3절을 읽음.
+
+- **한 줄 요약**: 예측 시장, 도구 사용, 사용자의 반박 세 상황에서 모델이 스스로 말한 확신과 다르게 행동한다. 확신이 높은 답도 반박을 받으면 바꾼다.
+- **가져오는 것**: 확신을 묻는 방법을 바꿔 가며 행동과 비교하는 방식. 프롬프트에 문장을 더하는 점검.
+- **참고할 결과**: 더 강하고 잘 보정된 모델이 덜 일관될 때도 있다. 답 끝에 확신을 함께 적게 하면 일관성이 올랐다(표본으로 잰 확신에서 +0.19).
+- **다른 것**: 정답이 있는 문제이고, 반박은 모델의 답을 직접 겨냥한다. 우리는 다른 사람에 대한 의심이다.
+
+### no.28 Say One Thing Do Another
+**When Agents Say One Thing and Do Another: Validating Elicited Beliefs from LLMs**
+Yamin, Tang, Cortes-Gomez, Sharma, Horvitz, Wilder. preprint. [arXiv:2602.06286](https://arxiv.org/abs/2602.06286) (v3, 2026-09-07). 초록만 읽음.
+
+- **한 줄 요약**: 확률과 결정을 따로 물어, 그 확률을 정말 믿는 합리적인 사람이 할 수 있는 결정인지 검사한다. 임상 진단 과제에서 어긋나지만 가장 강한 모델에서는 작다.
+- **가져오는 것**: 말한 확률을 belief로 써도 되는지 검사하는 틀.
+
+### no.29 Implicit Probabilistic Reasoning
+**Implicit Probabilistic Reasoning Does Not Reflect Explicit Answers in Large Language Models**
+Mondal, Dolamic, Bovet, Cudré-Mauroux, Audiffren. TMLR (arXiv 표기). [arXiv:2406.14986](https://arxiv.org/abs/2406.14986) (v4, 2026-02-11). 초록만 읽음.
+
+- **한 줄 요약**: 확률 문제를 객관식으로 물으면 잘 맞히지만, 같은 문제를 글로 이어 쓰게 하면 다음 단어의 확률이 정답과 크게 다를 때가 많다.
+- **다른 것**: 모델이 다음 단어에 주는 확률을 봤다. 우리는 말로 적은 확률이다.
+
+### no.30 Prompt Format Sensitivity
+**Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting**
+Sclar, Choi, Tsvetkov, Suhr. ICLR 2024. [arXiv:2310.11324](https://arxiv.org/abs/2310.11324) (v2, 2024-07-01). 초록만 읽음.
+
+- **한 줄 요약**: 뜻은 그대로 두고 프롬프트의 형식만 바꿔도 정확도가 최대 76%p 달라진다(LLaMA-2-13B, few-shot). 모델을 키워도 남는다.
+- **가져오는 것**: 질문 하나의 결과만 보고하지 말고 여러 형식의 범위를 보고하라는 권고.
 
 ## 원래 목록에서 바로잡은 점
 
