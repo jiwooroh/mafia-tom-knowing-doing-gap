@@ -58,7 +58,9 @@ def test_choice_is_read_after_reasoning(nb):
 def test_every_treatment_gets_a_row_and_resume_keeps_them_once(nb, tmp_path):
     jobs, f = nb["make_jobs"](), tmp_path / "a.jsonl"
     nb["run_all"](nb["MockClient"](), jobs[:3], f)
+    f.write_text(f.read_text(encoding="utf-8")[:-20], encoding="utf-8")   # cut off in the middle of the last line
     rows = nb["run_all"](nb["MockClient"](), jobs, f)
+    assert len(f.read_text(encoding="utf-8").splitlines()) == len(jobs)   # everything is saved, nothing twice
     assert len(rows) == len(jobs) * len(nb["TREATMENTS"]) == len({tuple(r[k] for k in nb["KEY"]) for r in rows})
     assert all(r["vote"] and r["suspect"] for r in rows)
 

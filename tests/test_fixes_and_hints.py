@@ -95,5 +95,7 @@ def test_verdicts(nb, wrong, verdicts):
 def test_resume_keeps_every_situation_once(nb, tmp_path):
     jobs, f = nb["make_jobs"](), tmp_path / "v.jsonl"
     nb["run_all"](nb["MockClient"](), jobs[:7], f)
+    f.write_text(f.read_text(encoding="utf-8")[:-20], encoding="utf-8")   # cut off in the middle of the last line
     rows = nb["run_all"](nb["MockClient"](), jobs, f)
+    assert len(f.read_text(encoding="utf-8").splitlines()) == len(jobs)   # everything is saved, nothing twice
     assert len(rows) == len(jobs) == len({tuple(r[k] for k in nb["KEY"]) for r in rows})

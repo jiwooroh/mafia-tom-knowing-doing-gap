@@ -88,7 +88,9 @@ def test_text_rules(nb):
 def test_resume_does_not_repeat_votes(nb, votes, tmp_path):
     jobs, f = nb["make_jobs"](votes), tmp_path / "t.jsonl"
     nb["run_all"](nb["MockClient"](), jobs[:5], f)
+    f.write_text(f.read_text(encoding="utf-8")[:-20], encoding="utf-8")   # cut off in the middle of the last line
     rows = nb["run_all"](nb["MockClient"](), jobs, f)
+    assert len(f.read_text(encoding="utf-8").splitlines()) == len(jobs)   # everything is saved, nothing twice
     assert len(rows) == len(jobs) == len({(r["id"], r["version"], r["think"], r["sample"]) for r in rows})
 
 
