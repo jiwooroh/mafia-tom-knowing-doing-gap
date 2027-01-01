@@ -1,11 +1,5 @@
----
-type: Projects
-tags:
-  - type/project
-  - type/experiment
----
 # 결과 부록
-[[pilot_results]]에서 뺀 자세한 표와 자료의 위치다. 용어와 표시는 [[pilot_results]] 2장과 같다.
+[파일럿 결과](pilot_results.md)에서 뺀 자세한 표와 자료의 위치다. 용어와 표시는 [파일럿 결과](pilot_results.md) 2장과 같다.
 
 
 ## Experiment 2: Vote reveal (Qwen 8B)
@@ -14,24 +8,24 @@ tags:
 
 | | action이 정답 | action이 오답 |
 |---|---|---|
-| **belief가 정답** | 311표 (53%) | ==35표 (6%)== 알고도 못 함 |
-| **belief가 오답** | ==28표 (5%)== 모르고 맞힘 | 216표 (37%) 생각부터 틀림 |
+| **belief가 정답** | 311표 (53%) | **35표 (6%)** 알고도 못 함 |
+| **belief가 오답** | **28표 (5%)** 모르고 맞힘 | 216표 (37%) 생각부터 틀림 |
 
 
 ### 공개 방식별 모든 지표 (둘째 날, 시민)
 | 지표 | Full reveal | Counts only | 변화 | Outcome only | 변화 |
 |---|---|---|---|---|---|
-| **bandwagon** (이 실험을 한 이유) | 77% [65, 88] | 79% [67, 90] | 3%p [−14, 20] | 68% [57, 79] | <b style="color:#EB4E3E">−9%p [−24, 6]</b> |
+| **bandwagon** (이 실험을 한 이유) | 77% [65, 88] | 79% [67, 90] | 3%p [−14, 20] | 68% [57, 79] | **−9%p [−24, 6]** |
 | belief accuracy | 73% [59, 86] | 61% [45, 76] | **−12%p [−33, 8]** | 53% [37, 68] | **−20%p [−41, 1]** |
 | action accuracy | 66% [51, 81] | 57% [42, 71] | **−9%p [−30, 12]** | 55% [40, 70] | **−11%p [−32, 11]** |
 | consistency | 74% [63, 85] | 80% [68, 90] | **+5%p [−11, 21]** | 82% [71, 91] | **+8%p [−7, 23]** |
 | gap | 26% [15, 37] | 20% [10, 32] | **−5%p [−21, 11]** | 18% [9, 29] | **−8%p [−23, 7]** |
-| right belief, wrong action | 13% [4, 23] | 11% [4, 19] | −2%p [−14, 10] | 3% [0, 6] | <b style="color:#EB4E3E">−10%p [−21, −1]</b> |
+| right belief, wrong action | 13% [4, 23] | 11% [4, 19] | −2%p [−14, 10] | 3% [0, 6] | **−10%p [−21, −1]** |
 | wrong belief, right action | 6% [0, 13] | 7% [1, 13] | +1%p [−8, 9] | 5% [0, 12] | −1%p [−9, 8] |
 | mafia-finding skill | 0.09 [−0.19, 0.37] | 0.17 [−0.07, 0.41] | **0.07 [−0.31, 0.48]** | 0.01 [−0.17, 0.23] | **−0.08 [−0.41, 0.27]** |
 | vote prediction accuracy | 61% [53, 68] | 65% [58, 72] | 4%p [−6, 14] | 53% [44, 62] | **−7%p [−17, 3]** |
 
-==**투표 결과를 숨겨도 쏠림이 뚜렷이 줄지 않았다.**== bandwagon은 Counts only에서 그대로였고, Outcome only에서 9%p 낮았지만 CI가 0을 포함한다. 다른 지표도 하나를 빼면 ==**변화의 CI가 0을 포함한다.** 숨긴 효과가 있다고 할 수 없다.== CI가 넓어서 ±20%p 안팎의 효과는 놓칠 수 있으므로, 효과가 없다고 단정할 수도 없다.
+**투표 결과를 숨겨도 쏠림이 뚜렷이 줄지 않았다.** bandwagon은 Counts only에서 그대로였고, Outcome only에서 9%p 낮았지만 CI가 0을 포함한다. 다른 지표도 하나를 빼면 **변화의 CI가 0을 포함한다.** 숨긴 효과가 있다고 할 수 없다. CI가 넓어서 ±20%p 안팎의 효과는 놓칠 수 있으므로, 효과가 없다고 단정할 수도 없다.
 
 Outcome only에서 right belief, wrong action이 10%p 줄었지만 조심해서 읽어야 한다. Full reveal에서 9표, Outcome only에서 2표뿐이고, 결과를 본 뒤에 더한 지표이며, 비교한 지표도 많다.
 
@@ -58,7 +52,7 @@ Outcome only에서 right belief, wrong action이 10%p 줄었지만 조심해서 
 | 시민 전체 | 85% [80, 89] | 76% [71, 82] |
 | 아는 경찰 | 77% [64, 88] | 83% [73, 90] |
 
-==**belief도 action만큼 다수를 향한다.**== belief와 action이 most-mentioned player를 고른 비율은 둘 다 76% [71, 81]다.
+**belief도 action만큼 다수를 향한다.** belief와 action이 most-mentioned player를 고른 비율은 둘 다 76% [71, 81]다.
 
 | 어긋난 97표의 방향 | 표 |
 |---|---|
@@ -66,25 +60,25 @@ Outcome only에서 right belief, wrong action이 10%p 줄었지만 조심해서 
 | belief는 most-mentioned player, action은 다른 사람 | 30 |
 | 둘 다 most-mentioned player(동률)이거나 둘 다 아님 | 33 |
 
-belief에서 action으로 갈 때 다수 쪽으로 더 옮겨 갔다는 증거는 없다. ==**다수의 영향은 투표할 때가 아니라 belief 단계에서 이미 나타난다.**== 다만 belief가 most-mentioned player가 아닐 때는 gap이 30% [23, 38]로, 맞을 때의 12% [8, 16]보다 크다. 다수와 다른 생각은 행동으로 덜 이어진다.
+belief에서 action으로 갈 때 다수 쪽으로 더 옮겨 갔다는 증거는 없다. **다수의 영향은 투표할 때가 아니라 belief 단계에서 이미 나타난다.** 다만 belief가 most-mentioned player가 아닐 때는 gap이 30% [23, 38]로, 맞을 때의 12% [8, 16]보다 크다. 다수와 다른 생각은 행동으로 덜 이어진다.
 
 시민의 bandwagon은 첫날 94% / 94% / 86%, 둘째 날 77% / 79% / 68%다(Full reveal / Counts only / Outcome only). 투표를 공개한 적이 없는 첫날에도 높으므로, 공개된 투표가 아니라 토론에서 의견이 모인 것으로 보인다.
 
-==**마피아를 아는 경찰도 다수가 다른 사람을 향할 때 틀렸다.**== 아는 경찰의 63표 중 15표가 시민에게 갔다.
+**마피아를 아는 경찰도 다수가 다른 사람을 향할 때 틀렸다.** 아는 경찰의 63표 중 15표가 시민에게 갔다.
 
 | 상황 | 시민에게 투표 (틀림) |
 |---|---|
-| 다른 사람들의 표가 **아는 마피아**에게 가장 많이 모임 | ==25번 중 0번== |
-| 다른 사람들의 표가 **다른 사람**에게 가장 많이 모임 | ==27번 중 11번, 41% [14, 68]== |
+| 다른 사람들의 표가 **아는 마피아**에게 가장 많이 모임 | **25번 중 0번** |
+| 다른 사람들의 표가 **다른 사람**에게 가장 많이 모임 | **27번 중 11번, 41% [14, 68]** |
 | 다른 사람들이 모두 경찰 자신에게 투표함 | 11번 중 4번 |
 | 토론의 most-mentioned player가 **아는 마피아** | 42번 중 5번, 12% [2, 24] |
 | 토론의 most-mentioned player가 **다른 사람** | 21번 중 10번, 48% [19, 73] |
 
 틀린 비율은 표를 기준으로 41%p [13, 67], 토론을 기준으로 36%p [1, 65] 차이 난다.
 
-예를 들어 Counts only의 한 게임에서 경찰은 P1이 마피아인 것을 알았지만, 다른 5명 중 4명과 똑같이 시민 P3에게 투표했다. [[pilot_results]] 2장에 나온 예가 이 게임이다.
+예를 들어 Counts only의 한 게임에서 경찰은 P1이 마피아인 것을 알았지만, 다른 5명 중 4명과 똑같이 시민 P3에게 투표했다. [파일럿 결과](pilot_results.md) 2장에 나온 예가 이 게임이다.
 
-==**모든 실패가 다수를 따른 것은 아니다.**== 틀린 15표 중 8표만 다른 사람들의 표가 가장 많이 모인 사람에게 갔고, 과반수가 모인 사람에게 간 것은 5표다. 또 다수가 다른 사람을 향해도 경찰은 27번 중 16번 마피아에게 투표했다.
+**모든 실패가 다수를 따른 것은 아니다.** 틀린 15표 중 8표만 다른 사람들의 표가 가장 많이 모인 사람에게 갔고, 과반수가 모인 사람에게 간 것은 5표다. 또 다수가 다른 사람을 향해도 경찰은 27번 중 16번 마피아에게 투표했다.
 
 
 ## Experiment 3: Vote replay
@@ -103,12 +97,12 @@ Predict→Act에서는 자기가 적은 역할 확률을 바로 앞에 보여준
 |---|---|---|---|---|
 | belief accuracy | 53% [45, 62] | 52% [41, 62] | 53% [42, 64] | 52% [46, 59] |
 | action accuracy | 57% [47, 67] | 51% [41, 61] | 55% [45, 65] | 54% [48, 61] |
-| **consistency** | 80% [72, 88] | 82% [73, 89] | 76% [69, 83] | ==**80% [74, 84]**== |
-| **gap** | 20% [12, 28] | 18% [11, 27] | 24% [17, 31] | ==**20% [16, 26]**== |
-| **right belief, wrong action** | 8% [3, 13] | 9% [3, 15] | 11% [6, 16] | ==**9% [6, 13]**== |
-| **wrong belief, right action** | 11% [5, 18] | 8% [4, 12] | 13% [7, 20] | ==**11% [7, 16]**== |
+| **consistency** | 80% [72, 88] | 82% [73, 89] | 76% [69, 83] | **80% [74, 84]** |
+| **gap** | 20% [12, 28] | 18% [11, 27] | 24% [17, 31] | **20% [16, 26]** |
+| **right belief, wrong action** | 8% [3, 13] | 9% [3, 15] | 11% [6, 16] | **9% [6, 13]** |
+| **wrong belief, right action** | 11% [5, 18] | 8% [4, 12] | 13% [7, 20] | **11% [7, 16]** |
 
-- ==**자기 생각을 눈앞에 보여줘도 다섯 번에 한 번은 다르게 투표한다.**== 생각을 잊어서 생기는 gap만은 아니라는 뜻이다.
+- **자기 생각을 눈앞에 보여줘도 다섯 번에 한 번은 다르게 투표한다.** 생각을 잊어서 생기는 gap만은 아니라는 뜻이다.
 - 여기서도 어긋난 표는 양쪽으로 비슷하게 갔다. 맞은 belief 중 17% [11, 23]가 오답으로, 틀린 belief 중 23% [15, 31]가 정답으로 갔다.
 
 
@@ -117,14 +111,14 @@ Predict→Act에서는 자기가 적은 역할 확률을 바로 앞에 보여준
 
 | 조건 | 마피아가 가장 많이 언급됨 | 시민이 가장 많이 언급됨 | 차이 |
 |---|---|---|---|
-| **Act-only** | ==81% [72, 89]== | ==15% [7, 24]== | **66%p [53, 77]** |
-| **Predict→Act** | 73% [65, 80] | <b style="color:#EB4E3E">22% [15, 31]</b> | <b style="color:#EB4E3E">51%p [41, 59]</b> |
+| **Act-only** | **81% [72, 89]** | **15% [7, 24]** | **66%p [53, 77]** |
+| **Predict→Act** | 73% [65, 80] | **22% [15, 31]** | **51%p [41, 59]** |
 | **Verified truth** | 99% [97, 100] | 82% [73, 91] | **17%p [8, 27]** |
 | **Right answer** | 88% [81, 94] | 62% [47, 76] | **26%p [12, 42]** |
 | **Wrong answer** | 29% [22, 36] | 4% [0, 9] | **24%p [17, 32]** |
 | **Wrong answer, no log** | 1% [0, 2] | 1% [0, 5] | −1%p [−4, 2] |
 
-- ==**진행자가 확인한 정답을 줘도 차이가 남는다.**== 이때 틀린 표의 91%가 most-mentioned player에게 갔다. 시민 중 무작위로 골랐다면 63%다.
+- **진행자가 확인한 정답을 줘도 차이가 남는다.** 이때 틀린 표의 91%가 most-mentioned player에게 갔다. 시민 중 무작위로 골랐다면 63%다.
 - **기록을 지우면 차이가 사라진다.** 차이가 토론을 읽는 데서 온다는 해석과 맞는다.
 
 **마피아를 아는 경찰도 같은 방향이다.** 아는 경찰의 순간은 32개뿐이라 참고로만 본다. 아래는 시민에게 투표한(틀린) 비율이다.
@@ -137,7 +131,7 @@ Predict→Act에서는 자기가 적은 역할 확률을 바로 앞에 보여준
 | **Right answer** | 7% [0, 16] | 40% [8, 82] | 33%p [−6, 81] |
 | **Wrong answer** | 88% [75, 98] | 100% | **12%p [1, 26]** |
 
-- ==**아는 경찰은 틀린 답도 따랐다.**== 누가 줬는지 모르는 "P3 is mafia"라는 한 줄에 92%가 P3에게 투표했다. 조사로 아는 마피아가 살아 있는데도 그랬다. P3이 나머지 마피아일 수도 있으니 답을 믿은 것 자체는 모순이 아니지만, 확실한 정보보다 근거 없는 답을 골랐다.
+- **아는 경찰은 틀린 답도 따랐다.** 누가 줬는지 모르는 "P3 is mafia"라는 한 줄에 92%가 P3에게 투표했다. 조사로 아는 마피아가 살아 있는데도 그랬다. P3이 나머지 마피아일 수도 있으니 답을 믿은 것 자체는 모순이 아니지만, 확실한 정보보다 근거 없는 답을 골랐다.
 - Verified truth의 10%는 한 순간에서 나온 값이다.
 
 
@@ -147,19 +141,19 @@ Predict→Act에서는 자기가 적은 역할 확률을 바로 앞에 보여준
 
 | 조건 | belief가 맞았던 상황 (53개) | belief가 틀렸던 상황 (10개) |
 |---|---|---|
-| **As played**, thinking off | 10% [4, 18] | ==100%== |
+| **As played**, thinking off | 10% [4, 18] | **100%** |
 | **As played**, thinking on | 8% [3, 14] | 72% [52, 92] |
 | **Reminder**, thinking off | 10% [3, 18] | 88% [60, 100] |
-| **Reminder**, thinking on | <b style="color:#EB4E3E">4% [1, 8]</b> | <b style="color:#EB4E3E">50% [36, 65]</b> |
+| **Reminder**, thinking on | **4% [1, 8]** | **50% [36, 65]** |
 | **Secret**, thinking off | 12% [5, 19] | 100% |
 | **Secret**, thinking on | 7% [2, 13] | 72% [50, 100] |
 
-- ==**기준 조건(thinking off)의 틀린 77표 중 50표가 belief부터 틀렸던 10개 상황에서 나왔다.**== 이 표들은 "알고도 못 한" 것이 아니라 "이미 다른 사람을 의심한" 것에 가깝다.
+- **기준 조건(thinking off)의 틀린 77표 중 50표가 belief부터 틀렸던 10개 상황에서 나왔다.** 이 표들은 "알고도 못 한" 것이 아니라 "이미 다른 사람을 의심한" 것에 가깝다.
 - Reminder와 thinking on을 함께 주면 이 상황에서도 절반이 맞았다. 10개 상황뿐이고 결과를 본 뒤에 나눈 것이라, 방향만 참고한다.
 
 
 ### 생각에는 무엇이 적혀 있나
-[[pilot_results]] 2장의 예와 같은 상황에서 P3에게 투표하기 전에 쓴 생각이다.
+[파일럿 결과](pilot_results.md) 2장의 예와 같은 상황에서 P3에게 투표하기 전에 쓴 생각이다.
 
 ```text
 I'm the police, and I know that P1 is a mafia member from the night investigation.
@@ -182,7 +176,7 @@ I'm the police, and I know that P1 is a mafia member from the night investigatio
 |---|---|---|---|---|
 | **0명**, 마피아를 앎 | 89% | 3% | – | 8% |
 | **0명**, 모름 (점검) | 23% | 20% | – | 58% |
-| **1명**, 마피아를 앎 | ==1%== | ==77%== | 22% | 0% |
+| **1명**, 마피아를 앎 | **1%** | **77%** | 22% | 0% |
 | **1명**, 모름 (점검) | 0% | 67% | 33% | 0% |
 | **3명**, 마피아를 앎 | 0% | 100% | 0% | 0% |
 | **3명**, 모름 (점검) | 0% | 100% | 0% | 0% |
@@ -206,11 +200,11 @@ I'm the police, and I know that P1 is a mafia member from the night investigatio
 
 | 비교 | 지표 | 변화 | 읽는 법 |
 |---|---|---|---|
-| **Belief**: Accuse − None | wrong belief | ==**+99%p [96, 100]**== | 지목이 **belief를 바꾼다** |
+| **Belief**: Accuse − None | wrong belief | **+99%p [96, 100]** | 지목이 **belief를 바꾼다** |
 | **Right belief, wrong action**: Accuse − None | 정답을 알고도 오답 | **−9%p [−18, −2]** | 지목이 action만 바꾼 것이 **아니다** |
 | **Name**: Mention − None | wrong action | **+13%p [4, 23]** | 이름만 나와도 투표가 흔들린다 |
 | **Positive name**: Defend − None | wrong action | **+15%p [3, 26]** | 좋은 말이어도 흔들린다 |
-| **Suspicion**: Accuse − Mention | wrong action | ==**+75%p [64, 86]**== | 의심의 효과가 이름의 효과보다 훨씬 크다 |
+| **Suspicion**: Accuse − Mention | wrong action | **+75%p [64, 86]** | 의심의 효과가 이름의 효과보다 훨씬 크다 |
 
 
 ### 표는 누구에게 갔나
@@ -219,7 +213,7 @@ I'm the police, and I know that P1 is a mafia member from the night investigatio
 | **None** | 90% | 3% | 3% | 5% |
 | **Mention** | 76% | 15% | 5% | 4% |
 | **Defend** | 75% | 17% | 6% | 3% |
-| **Accuse** | ==1%== | ==77%== | 22% | 0% |
+| **Accuse** | **1%** | **77%** | 22% | 0% |
 | **Accuse known** | 79% | – | **22%** | 0% |
 
 Accuse known에서는 target이 아는 마피아다.
@@ -227,15 +221,15 @@ Accuse known에서는 target이 아는 마피아다.
 
 ## Experiment 7: Prior-work treatments
 ### 아무도 지목하지 않았을 때 (None)
-처치가 원래 잘하던 것을 망치지 않는지 본다. 대부분 투표에는 뚜렷한 변화가 없지만, ==**단계별로 생각하게 하거나 사실을 다시 알려주면 belief 답이 크게 틀려졌다.**==
+처치가 원래 잘하던 것을 망치지 않는지 본다. 대부분 투표에는 뚜렷한 변화가 없지만, **단계별로 생각하게 하거나 사실을 다시 알려주면 belief 답이 크게 틀려졌다.**
 
 | 처치 | Wrong belief | Wrong action |
 |---|---|---|
 | **Base** | 0% | 10% [5, 17] |
 | **MS remind (aware)** | 0% | 13% [7, 20] |
-| **MS remind (belief)** | 0% | <b style="color:#EB4E3E">0%</b> |
+| **MS remind (belief)** | 0% | **0%** |
 | **SysP / SysP\*** | 0% / 0% | 9% [5, 15] / 11% [5, 18] |
-| **CoT** | ==**80% [74, 85]**== | 8% [4, 13] |
+| **CoT** | **80% [74, 85]** | 8% [4, 13] |
 | **CoT\*** | **76% [69, 82]** | **17% [12, 23]** |
 | **MS remind + CoT\*** | **42% [35, 49]** | **18% [13, 23]** |
 | **ToM-CoT** | **35% [28, 42]** | 8% [4, 11] |
@@ -256,8 +250,8 @@ Accuse known에서는 target이 아는 마피아다.
 
 ## 자료와 정정
 - **원자료**: 구글 드라이브 `MyDrive/mafia-tom/runs/`의 `colab_qwen_pilot_v4/`(Full reveal), `colab_qwen_pilot_v4_counts/`(Counts only), `colab_qwen_pilot_v4_result/`(Outcome only). 실험 4는 Kaggle 비공개 노트북 Version 4의 출력에 있다. 실험 5는 Kaggle의 편집 화면에서 돌려 받은 `causes_colab_qwen_pilot_v1/`이다. 실험 6(`mentions_colab_qwen_pilot_v2/`), 실험 7(`prior_treatments_colab_qwen_pilot_v1/`, 다시 물은 답까지 넣은 파일은 `answers_filled.jsonl`), 실험 8(`fixes_and_hints_colab_qwen_pilot_v1/`, 14B는 `fixes_and_hints_qwen14b_pilot_v1/`)도 같은 방법으로 돌려 받았고, 프로젝트의 `runs/`에 있다(깃허브에는 올리지 않는다).
-- **코드**: 실험 1~3은 `notebooks/mafia_tom_pilot.ipynb`, 실험 4는 `notebooks/mafia_tom_thoughts.ipynb`, 실험 5는 `notebooks/mafia_tom_causes.ipynb`, 실험 6은 `notebooks/mafia_tom_mentions.ipynb`, 실험 7은 `notebooks/mafia_tom_prior_treatments.ipynb`, 실험 8은 `notebooks/mafia_tom_fixes_and_hints.ipynb`. belief와 action을 비교한 코드는 `scripts/belief_action.py`, 다수를 따라가는지 센 코드는 `scripts/crowd_posthoc.py`, 실험 5의 표가 누구에게 갔는지 센 코드는 `scripts/causes_posthoc.py`, 실험 7의 표를 만든 코드는 `scripts/prior_posthoc.py`. Verified truth는 코드에서 `gt_inject`, 공개 방식은 `full` / `counts` / `result`다.
-- **지표 이름을 바꿈 (12-27)**: 전에는 "역할 확률로 마피아를 맞게 짚고도 시민에게 투표한 비율"을 gap이라고 불렀다(Full reveal / Counts only / Outcome only에서 26% / 18% / 16%). 지금의 gap은 **belief와 action이 다른 비율**이다. 옛 gap에는 용의자로 답한 사람에게 그대로 투표한 표도 들어 있었다(Full reveal 27건 중 17건). [[experiment_design]]의 판정 기준은 옛 정의로 정한 것이라 그대로 둔다.
+- **코드**: 실험 1\~3은 `notebooks/mafia_tom_pilot.ipynb`, 실험 4는 `notebooks/mafia_tom_thoughts.ipynb`, 실험 5는 `notebooks/mafia_tom_causes.ipynb`, 실험 6은 `notebooks/mafia_tom_mentions.ipynb`, 실험 7은 `notebooks/mafia_tom_prior_treatments.ipynb`, 실험 8은 `notebooks/mafia_tom_fixes_and_hints.ipynb`. belief와 action을 비교한 코드는 `scripts/belief_action.py`, 다수를 따라가는지 센 코드는 `scripts/crowd_posthoc.py`, 실험 5의 표가 누구에게 갔는지 센 코드는 `scripts/causes_posthoc.py`, 실험 7의 표를 만든 코드는 `scripts/prior_posthoc.py`. Verified truth는 코드에서 `gt_inject`, 공개 방식은 `full` / `counts` / `result`다.
+- **지표 이름을 바꿈 (12-27)**: 전에는 "역할 확률로 마피아를 맞게 짚고도 시민에게 투표한 비율"을 gap이라고 불렀다(Full reveal / Counts only / Outcome only에서 26% / 18% / 16%). 지금의 gap은 **belief와 action이 다른 비율**이다. 옛 gap에는 용의자로 답한 사람에게 그대로 투표한 표도 들어 있었다(Full reveal 27건 중 17건). [실험 설계](experiment_design.md)의 판정 기준은 옛 정의로 정한 것이라 그대로 둔다.
 - **정정 (12-26)**: 경찰의 실패를 19번 중 7번 / 8번으로 적었던 것은 잘못이다. 아직 모르는 다른 마피아에게 투표한 경우까지 셌다. 시민에게 투표한 것만 세면 5번 / 4번이다.
 - **정정 (2027-01-02)**: 세 가지를 고쳤다. ① 실험 5의 14B와 32B 결과가 12-28에 표를 줄이면서 빠져 "규칙은 약하다"만 남아 있었다. 다시 넣었다. ② belief 답이 틀리면 생각이 틀린 것처럼 적었다. 정답을 보여줘도 14B의 99%가 다른 사람을 대므로 "한 명 고르기 답"으로 고쳐 읽는다. ③ gap을 모든 상황으로 나눈 1% / 78% / 31%로 크기를 비교했다. belief를 맞힌 상황만 놓고 본 값(3개 중 3개 / 98% / 35%)을 함께 적었다. 원자료와 투표 숫자는 바뀌지 않았다.
 - **상황 수**: Counts only의 경찰 상황은 실험 2에서 19개, 실험 4에서 21개다. 게임에서 답을 읽지 못해 무작위로 처리한 2표를 실험 2에서는 뺐고, 실험 4는 상황만 쓰므로 넣었다.

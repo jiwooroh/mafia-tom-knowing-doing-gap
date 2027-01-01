@@ -11,18 +11,18 @@ scripts/     사후 분석, 그림, Kaggle용 노트북 묶기
 tests/       노트북 함수 검사
 ```
 
-실험 출력(`runs/`)과 개인 작업 메모(`notes/`)는 저장소에 올리지 않는다. 문서에서 `next_experiments`, `treatment_design`, `mi_plan`, `pilot_status`를 가리키는 링크는 이 메모다.
+실험 출력(`runs/`)과 개인 작업 메모(`notes/`)는 저장소에 올리지 않는다.
 
 ### `docs/` 문서
 
 | 파일 | 내용 |
 |---|---|
-| [pilot_results](docs/pilot_results.md) | 파일럿의 핵심 결과. 여기부터 읽으면 된다 |
-| [pilot_results_appendix](docs/pilot_results_appendix.md) | 자세한 표, 처음 세운 가설, 자료의 위치와 정정 |
-| [pilot_results_limitations](docs/pilot_results_limitations.md) | 실험별 한계 |
-| [pilot_results_vs_prior_work](docs/pilot_results_vs_prior_work.md) | 논문별 비교 |
-| [experiment_design](docs/experiment_design.md) | 질문, 가설, 규칙, 지표, 분석 계획, 판단 기준 |
-| [reference](docs/reference.md) | 참고 논문, 중요도, 이 연구와의 관계 |
+| [파일럿 결과](docs/pilot_results.md) | 파일럿의 핵심 결과. 여기부터 읽으면 된다 |
+| [결과 부록](docs/pilot_results_appendix.md) | 자세한 표, 처음 세운 가설, 자료의 위치와 정정 |
+| [결과의 한계](docs/pilot_results_limitations.md) | 실험별 한계 |
+| [선행 연구 비교](docs/pilot_results_vs_prior_work.md) | 논문별 비교 |
+| [실험 설계](docs/experiment_design.md) | 질문, 가설, 규칙, 지표, 분석 계획, 판단 기준 |
+| [참고 논문](docs/reference.md) | 참고 논문, 중요도, 이 연구와의 관계 |
 
 ### `notebooks/` 실험 코드
 
@@ -36,11 +36,11 @@ tests/       노트북 함수 검사
 | 6 | [mafia_tom_prior_treatments.ipynb](notebooks/mafia_tom_prior_treatments.ipynb) | SimpleToM과 Bridging의 처치가 틀린 투표를 줄이는지 확인 | 8B, 14B 완료, 32B 64% |
 | 7 | [mafia_tom_fixes_and_hints.ipynb](notebooks/mafia_tom_fixes_and_hints.ipynb) | 자기 확률 보여주기, 조사 결과 위치, 분명한 질문이 틀린 투표를 줄이는지, 가짜 힌트가 늘리는지 확인 | 8B, 14B 완료 |
 
-2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4~7번은 혼자 돌아간다. 모든 노트북은 `BACKEND`로 Qwen3 8B(`colab_qwen`), 14B(`qwen14b`), 32B(`qwen32b`)를 고른다.
+2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4\~7번은 혼자 돌아간다. 모든 노트북은 `BACKEND`로 Qwen3 8B(`colab_qwen`), 14B(`qwen14b`), 32B(`qwen32b`)를 고른다.
 
 ### `scripts/`
 
-실험 번호는 [pilot_results](docs/pilot_results.md)와 같다. `figures.py`는 결과 문서의 그림(`docs/figures/`)을 그린다. `belief_action.py`는 실험 1~4에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1~3에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 실험 5의 표가 누구에게 갔는지 센다. `prior_posthoc.py`는 실험 7의 처치별 표를 만든다. `thoughts_posthoc.py`는 실험 4의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다. `build_all_experiments.py`는 모든 실험을 Kaggle 노트북 하나로 묶는다.
+실험 번호는 [파일럿 결과](docs/pilot_results.md)와 같다. `figures.py`는 결과 문서의 그림(`docs/figures/`)을 그린다. `belief_action.py`는 실험 1\~4에서 belief(용의자로 답한 사람)와 action(투표)을 비교한다. `crowd_posthoc.py`는 실험 1\~3에서 투표가 다수를 따라가는지 센다. `causes_posthoc.py`는 실험 5의 표가 누구에게 갔는지 센다. `prior_posthoc.py`는 실험 7의 처치별 표를 만든다. `thoughts_posthoc.py`는 실험 4의 사후 분석(최다 언급자, 상황별 쏠림)을 다시 계산한다. `build_all_experiments.py`는 모든 실험을 Kaggle 노트북 하나로 묶는다.
 
 ### `tests/`
 
