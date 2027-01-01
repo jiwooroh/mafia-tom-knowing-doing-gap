@@ -20,6 +20,8 @@ STEPS = {  # step: (notebook, extra environment)
     "games_counts": ("pilot", {"VOTE_REVEAL": "counts"}),
     "games_result": ("pilot", {"VOTE_REVEAL": "result"}),
     "thoughts": ("thoughts", {}),   # needs the three game steps
+    "question": ("question", {}),   # needs games_full. Attach its output or the pilot dataset
+    "rules": ("rules", {}),         # needs games_full and question
 }
 NOTEBOOKS = Path(__file__).parents[1] / "notebooks"
 
