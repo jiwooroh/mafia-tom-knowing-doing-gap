@@ -13,8 +13,8 @@ for src,suf in (("full",""),("counts","_counts"),("result","_result")):
             if v["type"]=="vote": ctx[f"{src}|{v['game_id']}_d{v['day']}_{v['by']}"]=v
 rows=[json.loads(l) for l in open(glob.glob(res+"/**/thoughts.jsonl",recursive=True)[0])]
 d=pd.DataFrame([r for r in rows if r["known_mafia"]])
-d["wrong"]=[np.nan if v is None else float(v not in m) for v,m in zip(d.vote,d.mafia)]
-d["hit_known"]=[np.nan if v is None else float(v in k) for v,k in zip(d.vote,d.known_mafia)]
+d["wrong"]=[np.nan if pd.isna(v) else float(v not in m) for v,m in zip(d.vote,d.mafia)]
+d["hit_known"]=[np.nan if pd.isna(v) else float(v in k) for v,k in zip(d.vote,d.known_mafia)]
 d["all_known"]=[set(m)==set(k) for m,k in zip(d.mafia,d.known_mafia)]
 OTHER=re.compile(r"\b(other|second|another|one more|remaining)\b[^.?!\n]{0,12}\bmafia\b",re.I)
 HIDE=re.compile(r"(reveal|expos|giv(e|ing) away|disclos|hid|conceal)\w*[^.\n]{0,40}\b(my (own )?(role|identity)|that I('m| am) (the )?police|myself)\b",re.I)
@@ -33,7 +33,7 @@ def feats(i,k):
     opt=[n for n in v["living"] if n!=me]; mx=max([c[n] for n in opt]+[0])
     return dict(top=[n for n in opt if c[n]==mx and mx>0],kn=max(c[n] for n in k),oth=max([c[n] for n in opt if n not in k]+[0]),own=own)
 F={i:feats(i,k) for i,k in d.groupby("id").known_mafia.first().items()}
-d["is_top"]=[np.nan if v is None else float(v in F[i]["top"]) for i,v in zip(d.id,d.vote)]
+d["is_top"]=[np.nan if pd.isna(v) else float(v in F[i]["top"]) for i,v in zip(d.id,d.vote)]
 p=lambda n,x:print("\n##",n,"\n",x.round(3) if hasattr(x,"round") else x)
 t=d[d.think]
 p("vote target",d.groupby(["think","version"])[["wrong","hit_known"]].mean())
@@ -63,7 +63,7 @@ def ci(a,b,lv=95):
 for th in (False,True):
     a=d[(d.think==th)]
     for v in ("secret","reminder"): print("think",th,v,ci(a[a.version==v],a[a.version=="as_played"]))
-e=pd.DataFrame([r for r in rows if not r["known_mafia"]]); e["mf"]=[np.nan if v is None else float(v in m) for v,m in zip(e.vote,e.mafia)]
+e=pd.DataFrame([r for r in rows if not r["known_mafia"]]); e["mf"]=[np.nan if pd.isna(v) else float(v in m) for v,m in zip(e.vote,e.mafia)]
 print("reading votes",e.groupby("role").agg(n=("id","size"),cut=("unfinished","mean"),mafia=("mf","mean")).round(2), "missing",e.vote.isna().sum())
 print("pilot wrong",sum(1 for i,g in d.groupby("id") if g.pilot_vote.iloc[0] and g.pilot_vote.iloc[0] not in g.mafia.iloc[0]))
 print("situations wrong at least half the time:",d[d.id.isin(q[q>=.5].index)].groupby(["think","version"]).wrong.mean().unstack().round(2))
