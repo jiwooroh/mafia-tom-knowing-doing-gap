@@ -1,6 +1,6 @@
 """Post-hoc look at the causes experiment: who gets the votes, and does the place of the accusation matter?
 
-Usage: python analysis/causes_posthoc.py <folder with votes.jsonl and situations.jsonl>
+Usage: python scripts/causes_posthoc.py <folder with votes.jsonl and situations.jsonl>
 """
 import json
 import re

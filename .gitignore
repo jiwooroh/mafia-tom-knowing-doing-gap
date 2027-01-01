@@ -11,5 +11,9 @@ runs/
 Mafia ToM Knowing-Doing Gap.md
 tests/tests.md
 docs/docs.md
+docs/figures/figures.md
 notebooks/notebooks.md
-analysis/analysis.md
+scripts/scripts.md
+
+# personal working notes, kept only in Obsidian
+notes/

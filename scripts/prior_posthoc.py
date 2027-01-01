@@ -1,7 +1,7 @@
-"""Experiment 7: rates per treatment and their change against `base`, for docs/결과.md.
+"""Experiment 7: rates per treatment and their change against `base`, for docs/pilot_results.md.
 
 Uses answers_filled.jsonl (cut answers asked again with a longer limit) when it exists, and answers.jsonl otherwise.
-Usage: python analysis/prior_posthoc.py runs/prior_treatments_colab_qwen_pilot_v1
+Usage: python scripts/prior_posthoc.py runs/prior_treatments_colab_qwen_pilot_v1
 """
 import json
 import sys

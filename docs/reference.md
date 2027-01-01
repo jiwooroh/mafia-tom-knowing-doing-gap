@@ -6,7 +6,7 @@ tags:
 ---
 # reference
 
-[[실험 설계]]의 참고 논문. 서지 정보는 2026-12-23에 arXiv와 학회 페이지에서 직접 확인했다. 정독한 것은 아니고, 읽은 범위를 논문마다 적었다.
+[[experiment_design]]의 참고 논문. 서지 정보는 2026-12-23에 arXiv와 학회 페이지에서 직접 확인했다. 정독한 것은 아니고, 읽은 범위를 논문마다 적었다.
 
 ## 한눈에 보기
 
@@ -178,7 +178,7 @@ Sharma, Tong, Korbak, Duvenaud, Askell, Bowman 외. [ICLR 2024](https://iclr.cc/
 
 ## 개선 처치의 근거
 
-2026-12-26에 추가했다. [[개선 설계]]에서 쓴다.
+2026-12-26에 추가했다. [[treatment_design]]에서 쓴다.
 
 ### no.13 Cost of Consensus
 
@@ -238,7 +238,7 @@ Mojzisch, Schulz-Hardt. Journal of Personality and Social Psychology 98(5), 794�
 
 ## MI로 간극 보기
 
-2026-12-26에 추가했다. 정독 전에 주요 부분만 읽었고, 읽은 범위는 각 노트에 적었다. 순서와 쓰임은 [[MI 계획]]에 있다.
+2026-12-26에 추가했다. 정독 전에 주요 부분만 읽었고, 읽은 범위는 각 노트에 적었다. 순서와 쓰임은 [[mi_plan]]에 있다.
 
 ### no.20 Belief-Action Gap
 **[[The Belief-Action Gap in Language Model Agents]]**
@@ -338,4 +338,4 @@ Sclar, Choi, Tsvetkov, Suhr. ICLR 2024. [arXiv:2310.11324](https://arxiv.org/abs
 
 틀린 답에 흔들리는지 자체는 이미 많이 연구됐다(no.9~12). 마지막 항목과 똑같은 연구가 없는지는 더 찾아봐야 한다.
 
-내부 표상까지 본 연구 중에는 no.26이 가장 겹친다. 숨은 정체 게임에서 믿음과 행동의 간극을 이미 다뤘으므로 "처음"이라고 쓸 수 없다. 남는 차별점은 [[MI 계획]]에 정리했다.
+내부 표상까지 본 연구 중에는 no.26이 가장 겹친다. 숨은 정체 게임에서 믿음과 행동의 간극을 이미 다뤘으므로 "처음"이라고 쓸 수 없다. 남는 차별점은 [[mi_plan]]에 정리했다.

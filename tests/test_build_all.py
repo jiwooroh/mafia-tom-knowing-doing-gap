@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-spec = importlib.util.spec_from_file_location("build_all", ROOT / "analysis" / "build_all_experiments.py")
+spec = importlib.util.spec_from_file_location("build_all", ROOT / "scripts" / "build_all_experiments.py")
 build_all = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_all)
 

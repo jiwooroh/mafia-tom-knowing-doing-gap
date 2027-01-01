@@ -1,8 +1,8 @@
-"""Draws the figures in docs/figures/ as SVG, with the values in the tables of docs/결과.md.
+"""Draws the figures in docs/figures/ as SVG, with the values in the tables of docs/pilot_results.md.
 
 Data colors come from the palette picked for the project (blue, red, purple, gray). Text and background follow the light or dark
 setting of the system, with the Obsidian theme's colors.
-Usage: python analysis/figures.py
+Usage: python scripts/figures.py
 """
 from pathlib import Path
 

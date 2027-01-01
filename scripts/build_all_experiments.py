@@ -1,6 +1,6 @@
 """Packs every experiment into one Kaggle notebook, so one background run repeats them all with one model.
 
-Usage: python3 analysis/build_all_experiments.py BACKEND OUT.ipynb [step ...]
+Usage: python3 scripts/build_all_experiments.py BACKEND OUT.ipynb [step ...]
 BACKEND is colab_qwen (8B), qwen14b or qwen32b. Upload OUT.ipynb to Kaggle, choose GPU T4 x2, then Save Version > Save & Run All.
 On Colab (8B or 14B only) choose a T4 GPU and run all; the results go to Drive.
 To go on with a Kaggle run on Colab, add --continue and list the steps that are left. Put the output of the Kaggle run in Drive as
@@ -88,7 +88,7 @@ def build(backend, out, steps, run="pilot", go_on=False):
         cells = json.loads((NOTEBOOKS / f"mafia_tom_{name}.ipynb").read_text(encoding="utf-8"))["cells"]
         packed[s] = ("\n\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "code"), env)
     text = (f"# Mafia ToM: all experiments with `{backend}`\n\nSteps: {', '.join(steps)}. Results go to `runs/`, full logs to `logs/`. "
-            "Made by `analysis/build_all_experiments.py`.")
+            "Made by `scripts/build_all_experiments.py`.")
     code = [f"RUN, BACKEND, CONTINUE = {run!r}, {backend!r}, {go_on!r}\nSTEPS = {packed!r}\nprint(BACKEND, list(STEPS))", RUN_CELL.strip("\n")]
     cells = [{"cell_type": "markdown", "metadata": {}, "source": text}] + [
         {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": c} for c in code]

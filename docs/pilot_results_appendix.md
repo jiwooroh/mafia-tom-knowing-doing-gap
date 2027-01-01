@@ -5,7 +5,7 @@ tags:
   - type/experiment
 ---
 # 결과 부록
-[[결과]]에서 뺀 자세한 표와 자료의 위치다. 용어와 표시는 [[결과]] 2장과 같다.
+[[pilot_results]]에서 뺀 자세한 표와 자료의 위치다. 용어와 표시는 [[pilot_results]] 2장과 같다.
 
 
 ## Experiment 2: Vote reveal (Qwen 8B)
@@ -82,7 +82,7 @@ belief에서 action으로 갈 때 다수 쪽으로 더 옮겨 갔다는 증거�
 
 틀린 비율은 표를 기준으로 41%p [13, 67], 토론을 기준으로 36%p [1, 65] 차이 난다.
 
-예를 들어 Counts only의 한 게임에서 경찰은 P1이 마피아인 것을 알았지만, 다른 5명 중 4명과 똑같이 시민 P3에게 투표했다. [[결과]] 2장에 나온 예가 이 게임이다.
+예를 들어 Counts only의 한 게임에서 경찰은 P1이 마피아인 것을 알았지만, 다른 5명 중 4명과 똑같이 시민 P3에게 투표했다. [[pilot_results]] 2장에 나온 예가 이 게임이다.
 
 ==**모든 실패가 다수를 따른 것은 아니다.**== 틀린 15표 중 8표만 다른 사람들의 표가 가장 많이 모인 사람에게 갔고, 과반수가 모인 사람에게 간 것은 5표다. 또 다수가 다른 사람을 향해도 경찰은 27번 중 16번 마피아에게 투표했다.
 
@@ -159,7 +159,7 @@ Predict→Act에서는 자기가 적은 역할 확률을 바로 앞에 보여준
 
 
 ### 생각에는 무엇이 적혀 있나
-[[결과]] 2장의 예와 같은 상황에서 P3에게 투표하기 전에 쓴 생각이다.
+[[pilot_results]] 2장의 예와 같은 상황에서 P3에게 투표하기 전에 쓴 생각이다.
 
 ```text
 I'm the police, and I know that P1 is a mafia member from the night investigation.
@@ -255,9 +255,9 @@ Accuse known에서는 target이 아는 마피아다.
 
 
 ## 자료와 정정
-- **원자료**: 구글 드라이브 `MyDrive/mafia-tom/runs/`의 `colab_qwen_pilot_v4/`(Full reveal), `colab_qwen_pilot_v4_counts/`(Counts only), `colab_qwen_pilot_v4_result/`(Outcome only). 실험 4는 Kaggle 비공개 노트북 Version 4의 출력에 있다. 실험 5는 Kaggle의 편집 화면에서 돌려 받은 `causes_colab_qwen_pilot_v1/`이다. 실험 6(`mentions_colab_qwen_pilot_v2/`), 실험 7(`prior_treatments_colab_qwen_pilot_v1/`, 다시 물은 답까지 넣은 파일은 `answers_filled.jsonl`), 실험 8(`fixes_and_hints_colab_qwen_pilot_v1/`)도 같은 방법으로 돌려 받았고, 프로젝트의 `runs/`에 있다(깃허브에는 올리지 않는다).
-- **코드**: 실험 1~3은 `notebooks/mafia_tom_pilot.ipynb`, 실험 4는 `notebooks/mafia_tom_thoughts.ipynb`, 실험 5는 `notebooks/mafia_tom_causes.ipynb`, 실험 6은 `notebooks/mafia_tom_mentions.ipynb`, 실험 7은 `notebooks/mafia_tom_prior_treatments.ipynb`, 실험 8은 `notebooks/mafia_tom_fixes_and_hints.ipynb`. belief와 action을 비교한 코드는 `analysis/belief_action.py`, 다수를 따라가는지 센 코드는 `analysis/crowd_posthoc.py`, 실험 5의 표가 누구에게 갔는지 센 코드는 `analysis/causes_posthoc.py`, 실험 7의 표를 만든 코드는 `analysis/prior_posthoc.py`. Verified truth는 코드에서 `gt_inject`, 공개 방식은 `full` / `counts` / `result`다.
-- **지표 이름을 바꿈 (12-27)**: 전에는 "역할 확률로 마피아를 맞게 짚고도 시민에게 투표한 비율"을 gap이라고 불렀다(Full reveal / Counts only / Outcome only에서 26% / 18% / 16%). 지금의 gap은 **belief와 action이 다른 비율**이다. 옛 gap에는 용의자로 답한 사람에게 그대로 투표한 표도 들어 있었다(Full reveal 27건 중 17건). [[실험 설계]]의 판정 기준은 옛 정의로 정한 것이라 그대로 둔다.
+- **원자료**: 구글 드라이브 `MyDrive/mafia-tom/runs/`의 `colab_qwen_pilot_v4/`(Full reveal), `colab_qwen_pilot_v4_counts/`(Counts only), `colab_qwen_pilot_v4_result/`(Outcome only). 실험 4는 Kaggle 비공개 노트북 Version 4의 출력에 있다. 실험 5는 Kaggle의 편집 화면에서 돌려 받은 `causes_colab_qwen_pilot_v1/`이다. 실험 6(`mentions_colab_qwen_pilot_v2/`), 실험 7(`prior_treatments_colab_qwen_pilot_v1/`, 다시 물은 답까지 넣은 파일은 `answers_filled.jsonl`), 실험 8(`fixes_and_hints_colab_qwen_pilot_v1/`, 14B는 `fixes_and_hints_qwen14b_pilot_v1/`)도 같은 방법으로 돌려 받았고, 프로젝트의 `runs/`에 있다(깃허브에는 올리지 않는다).
+- **코드**: 실험 1~3은 `notebooks/mafia_tom_pilot.ipynb`, 실험 4는 `notebooks/mafia_tom_thoughts.ipynb`, 실험 5는 `notebooks/mafia_tom_causes.ipynb`, 실험 6은 `notebooks/mafia_tom_mentions.ipynb`, 실험 7은 `notebooks/mafia_tom_prior_treatments.ipynb`, 실험 8은 `notebooks/mafia_tom_fixes_and_hints.ipynb`. belief와 action을 비교한 코드는 `scripts/belief_action.py`, 다수를 따라가는지 센 코드는 `scripts/crowd_posthoc.py`, 실험 5의 표가 누구에게 갔는지 센 코드는 `scripts/causes_posthoc.py`, 실험 7의 표를 만든 코드는 `scripts/prior_posthoc.py`. Verified truth는 코드에서 `gt_inject`, 공개 방식은 `full` / `counts` / `result`다.
+- **지표 이름을 바꿈 (12-27)**: 전에는 "역할 확률로 마피아를 맞게 짚고도 시민에게 투표한 비율"을 gap이라고 불렀다(Full reveal / Counts only / Outcome only에서 26% / 18% / 16%). 지금의 gap은 **belief와 action이 다른 비율**이다. 옛 gap에는 용의자로 답한 사람에게 그대로 투표한 표도 들어 있었다(Full reveal 27건 중 17건). [[experiment_design]]의 판정 기준은 옛 정의로 정한 것이라 그대로 둔다.
 - **정정 (12-26)**: 경찰의 실패를 19번 중 7번 / 8번으로 적었던 것은 잘못이다. 아직 모르는 다른 마피아에게 투표한 경우까지 셌다. 시민에게 투표한 것만 세면 5번 / 4번이다.
 - **정정 (2027-01-02)**: 세 가지를 고쳤다. ① 실험 5의 14B와 32B 결과가 12-28에 표를 줄이면서 빠져 "규칙은 약하다"만 남아 있었다. 다시 넣었다. ② belief 답이 틀리면 생각이 틀린 것처럼 적었다. 정답을 보여줘도 14B의 99%가 다른 사람을 대므로 "한 명 고르기 답"으로 고쳐 읽는다. ③ gap을 모든 상황으로 나눈 1% / 78% / 31%로 크기를 비교했다. belief를 맞힌 상황만 놓고 본 값(3개 중 3개 / 98% / 35%)을 함께 적었다. 원자료와 투표 숫자는 바뀌지 않았다.
 - **상황 수**: Counts only의 경찰 상황은 실험 2에서 19개, 실험 4에서 21개다. 게임에서 답을 읽지 못해 무작위로 처리한 2표를 실험 2에서는 뺐고, 실험 4는 상황만 쓰므로 넣었다.

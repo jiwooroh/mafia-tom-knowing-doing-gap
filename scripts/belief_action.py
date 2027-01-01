@@ -2,7 +2,7 @@
 
 Belief: the answer to "which living player do you believe is most likely to be mafia?", asked privately before the vote.
 Action: the vote. Role probabilities, asked separately, are a second measure of belief.
-Usage: python analysis/belief_action.py <folder with colab_qwen_pilot_v4*> [thoughts.jsonl of experiment 4]
+Usage: python scripts/belief_action.py <folder with colab_qwen_pilot_v4*> [thoughts.jsonl of experiment 4]
 """
 import collections
 import json
