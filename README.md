@@ -37,7 +37,7 @@ tests/       노트북 함수 검사
 | 7 | [mafia_tom_fixes_and_hints.ipynb](notebooks/mafia_tom_fixes_and_hints.ipynb) | 자기 확률 보여주기, 조사 결과 위치, 분명한 질문이 틀린 투표를 줄이는지, 가짜 힌트가 늘리는지 확인 | 8B, 14B 완료 |
 | 8 | [mafia_tom_checks.ipynb](notebooks/mafia_tom_checks.ipynb) | 전략, 비공개 질문, belief 질문 방식 같은 다른 설명으로도 gap이 생기는지 확인 | 14B 완료 |
 | 9 | [mafia_tom_question.ipynb](notebooks/mafia_tom_question.ipynb) | 실험 1의 투표 시점에서 belief 질문만 바꿔 다시 물음 | 8B 완료 |
-| 10 | [mafia_tom_rules.ipynb](notebooks/mafia_tom_rules.ipynb) | 실험 1의 게임 규칙에 한 줄을 더해 다시 묻고, 새 게임도 돌림 | 8B 완료 |
+| 10 | [mafia_tom_rules.ipynb](notebooks/mafia_tom_rules.ipynb) | 실험 1의 게임 규칙에 한 줄을 더해 다시 묻고, 새 게임도 돌림 | 8B 완료, 14B는 다시 묻기만 완료 |
 
 2번과 3번은 1번이 저장한 결과를 읽으므로 1번을 먼저 돌려야 한다. 4\~8번은 혼자 돌아간다. 9번은 1번의 결과를, 10번은 1번과 9번의 결과를 읽는다. 모든 노트북은 `BACKEND`로 Qwen3 8B(`colab_qwen`), 14B(`qwen14b`), 32B(`qwen32b`)를 고른다.
 
